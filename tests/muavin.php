@@ -1,0 +1,118 @@
+<?php
+/**
+ * Test muavini (mu-plugin). YALNIZ kur.sh'nin kurduğu test sitesine kopyalanır.
+ *
+ * X-DK-Nonce: 1     → her nonce geçerli sayılır (saldırgan en güçlü hâliyle denenir)
+ * X-DK-Katman: …    → savunma katmanını kapatır: sql | kapi | kapi+yetki
+ * X-DK-Liste: …     → sayfalar | uclar
+ * X-DK-Prob: 1      → oturum içinden doğrudan yazma dener, sonucu JSON döner
+ * X-DK-Kayit: ad    → sorgu günlüğü (yazan sorgular) KOK/kayit-ad.log
+ */
+
+if ( ! defined( 'QRMS_DK_TEST' ) ) {
+	return;
+}
+
+function qrms_dkt_baslik( $ad ) {
+	return isset( $_SERVER[ 'HTTP_X_DK_' . $ad ] ) ? $_SERVER[ 'HTTP_X_DK_' . $ad ] : '';
+}
+
+if ( qrms_dkt_baslik( 'NONCE' ) ) {
+	function wp_verify_nonce( $nonce, $action = -1 ) {
+		return 1;
+	}
+}
+
+add_action( 'set_current_user', function () {
+	$katman = qrms_dkt_baslik( 'KATMAN' );
+	if ( 'sql' === $katman ) {
+		remove_filter( 'query', array( 'QRMS_DK_Kilit', 'sorgu' ), PHP_INT_MAX );
+	}
+	if ( 0 === strpos( $katman, 'kapi' ) ) {
+		remove_action( 'init', array( 'QRMS_DK_Kilit', 'kapi' ), -9999 );
+	}
+	if ( 'kapi+yetki' === $katman && wp_get_current_user()->ID ) {
+		add_filter( 'user_has_cap', function ( $hepsi ) {
+			return array_merge( $hepsi, get_role( 'administrator' )->capabilities );
+		}, PHP_INT_MAX );
+	}
+	$kayit = preg_replace( '/[^a-z0-9_-]/i', '', qrms_dkt_baslik( 'KAYIT' ) );
+	if ( $kayit && ! has_filter( 'query', 'qrms_dkt_kaydet' ) ) {
+		$GLOBALS['qrms_dkt_kayit'] = getenv( 'KOK' ) . "/kayit-$kayit.log";
+		add_filter( 'query', 'qrms_dkt_kaydet', PHP_INT_MAX - 1 );
+	}
+}, 0 );
+
+function qrms_dkt_kaydet( $q ) {
+	if ( ! preg_match( '/^\s*(SELECT|SHOW|SET|DESC)/i', $q ) && ! preg_match( '/_transient_|session_tokens/', $q ) ) {
+		file_put_contents( $GLOBALS['qrms_dkt_kayit'], preg_replace( '/\s+/', ' ', substr( $q, 0, 300 ) ) . "\n", FILE_APPEND );
+	}
+	return $q;
+}
+
+/** wp_mail gerçekten gönderim aşamasına (phpmailer_init) ulaşıyor mu? */
+function qrms_dkt_mail() {
+	$n = did_action( 'phpmailer_init' );
+	wp_mail( 'a@example.com', 'k', 'm' );
+	return did_action( 'phpmailer_init' ) > $n;
+}
+
+add_action( 'admin_menu', function () {
+	global $menu, $submenu, $wp_filter;
+	$liste = qrms_dkt_baslik( 'LISTE' );
+	if ( 'sayfalar' === $liste ) {
+		$s = array();
+		foreach ( (array) $submenu as $ust => $alt ) {
+			foreach ( $alt as $satir ) {
+				$s[] = $satir[2];
+			}
+		}
+		foreach ( array_keys( (array) $GLOBALS['_parent_pages'] ) as $slug ) {
+			$s[] = $slug;
+		}
+		wp_send_json( array_values( array_unique( $s ) ) );
+	}
+	if ( 'uclar' === $liste ) {
+		$u = array();
+		foreach ( array_keys( $wp_filter ) as $k ) {
+			if ( preg_match( '/^(wp_ajax_(?!nopriv_)|admin_post_|admin_action_)(.+)$/', $k, $e ) ) {
+				$u[] = array( 'tur' => rtrim( $e[1], '_' ), 'ad' => $e[2], 'acik' => (bool) has_action( 'wp_ajax_nopriv_' . $e[2] ) );
+			}
+		}
+		wp_send_json( $u );
+	}
+}, 99999 );
+
+add_action( 'admin_init', function () {
+	if ( ! qrms_dkt_baslik( 'PROB' ) ) {
+		return;
+	}
+	global $wpdb;
+	require_once ABSPATH . 'wp-admin/includes/file.php';
+	$gecici = wp_tempnam( 'dk' );
+	file_put_contents( $gecici, "duz metin\n" );
+	$dosya = array( 'name' => 'dk-prob.txt', 'type' => 'text/plain', 'tmp_name' => $gecici, 'error' => 0, 'size' => 10 );
+	$http  = function ( $url, $yontem ) {
+		$r = wp_remote_request( $url, array( 'method' => $yontem, 'timeout' => 3 ) );
+		return is_wp_error( $r ) ? $r->get_error_code() : wp_remote_retrieve_response_code( $r );
+	};
+	$once  = get_option( 'blogname' );
+	wp_send_json( array(
+		'suzgec_query'  => (bool) has_filter( 'query', array( 'QRMS_DK_Kilit', 'sorgu' ) ),
+		'suzgec_yetki'  => (bool) has_filter( 'user_has_cap', array( 'QRMS_DK_Kilit', 'yetkiler' ) ),
+		'transient'     => set_transient( 'dkt', 1, 60 ) && 1 === (int) get_transient( 'dkt' ) && delete_transient( 'dkt' ),
+		'update_option' => update_option( 'dkt_opt', wp_rand() ),
+		'ham_update'    => $wpdb->query( "UPDATE {$wpdb->options} SET option_value='_transient_x' WHERE option_name='dkt_ham'" ),
+		'post'          => (bool) wp_insert_post( array( 'post_title' => 'dkt', 'post_status' => 'draft' ) ),
+		'usermeta'      => (bool) update_user_meta( get_current_user_id(), 'dkt', wp_rand() ),
+		'mail'          => qrms_dkt_mail(),
+		'yukle_bits'    => empty( wp_upload_bits( 'dkt.txt', null, 'x' )['error'] ),
+		'yukle_dosya'   => empty( wp_handle_sideload( $dosya, array( 'test_form' => false ) )['error'] ),
+		'http_get'      => $http( home_url( '/readme.html' ), 'GET' ),
+		'http_post'     => $http( home_url( '/readme.html' ), 'POST' ),
+		'transient_son' => set_transient( 'dkt2', 1, 60 ),
+		'yetki'         => array_keys( array_filter( array_merge( ...array_map( function ( $y ) {
+			return array( $y => current_user_can( $y ) );
+		}, array( 'manage_options', 'edit_posts', 'qrms_servis_panel', 'delete_posts', 'delete_others_posts', 'publish_posts', 'upload_files', 'list_users', 'activate_plugins', 'unfiltered_html', 'edit_users', 'edit_theme_options' ) ) ) ) ),
+	) );
+}, 99999 );

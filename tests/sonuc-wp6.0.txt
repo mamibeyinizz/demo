@@ -1,0 +1,122 @@
+Plugin 'qr-menu-suite' activated.
+Plugin 'qrms-demo-kilidi' activated.
+Success: Activated 2 of 2 plugins.
+Tohum tamam.
+Hazır: WordPress 6.0, 8.3.6, Ver 10.11.14-MariaDB-0ubuntu0.24.04.1, http://127.0.0.1:8100
+SQL birim: 17 kabul + 64 red + 2 ek denetim, hata: 0 (8 MB sorgu 97 ms)
+
+== 1. Giriş ve yönlendirme
+  GEÇTİ demo girişi → overview (redirect_to=profile.php verilse de) — http://127.0.0.1:8100/wp-admin/admin.php?page=qrms-overview
+  GEÇTİ yönetici girişi eskisi gibi — http://127.0.0.1:8100/wp-admin/admin.php?page=qrms-overview
+  GEÇTİ garson girişi servis paneline — http://127.0.0.1:8100/wp-admin/admin.php?page=qrms-module-qr-servis-paneli
+
+== 2. Panel taraması
+  kayıtlı sayfa+ekran: 94, bağlantılarla taranan: yönetici 219, demo 219
+  GEÇTİ tüm adresler 200
+  GEÇTİ panel ekranlarının hiçbiri overview'a düşmüyor
+  GEÇTİ panelin bağlantı verdiği 2 sıradan WP sayfası (post_type=page) kural gereği kapalı — post.php?post=4&action=edit → overview, post.php?post=5&action=edit → overview
+  GEÇTİ yönlendirmeler yöneticiyle aynı
+  GEÇTİ içerik yöneticininkiyle aynı boyda (≥%80)
+  GEÇTİ demo panelde görüyor: Onaylı yorum metni
+  GEÇTİ demo panelde görüyor: Bekleyen yorum metni
+  GEÇTİ demo panelde görüyor: Form gönderimi metni
+  GEÇTİ demo panelde görüyor: Adana Kebap
+  GEÇTİ demo panelde görüyor: Yaz İndirimi
+  GEÇTİ demo panelde görüyor: Masa 2
+  GEÇTİ demo panelde görüyor: Mekân
+  GEÇTİ demo panelde görüyor: QRM-Y8GJH3
+  GEÇTİ demo panelde görüyor: Otopark var mı?
+  GEÇTİ sayfalarda hata/yetki uyarısı yok
+  GEÇTİ tarama veritabanını değiştirmedi
+
+== 3. Demo saldırısı (tüm katmanlar açık)
+  form: 150, nonce'lu/eylemli bağlantı: 71, uç: 132 (ziyaretçiye açık 19) × POST+GET
+  GEÇTİ formlar: DB farkı 0 satır — 200=37 302=9 403=104
+  GEÇTİ bağlantılar: DB farkı 0 satır — 302=47 403=24
+  GEÇTİ uçlar: DB farkı 0 satır — 200=49 302=41 400=2 403=170 503=2
+  GEÇTİ listede olmayan AJAX uçları 403 + message/mesaj
+  GEÇTİ admin-post/admin_action: POST 403, GET → overview&demo=1
+  GEÇTİ 17 okuma ucu çalışıyor (qrms_sp_liste Firebase'siz 503 döner)
+  GEÇTİ tekil: masa sil → DB farkı 0 — 302
+  GEÇTİ tekil: ürün çoğalt → DB farkı 0 — 302
+  GEÇTİ tekil: yorum onayla → DB farkı 0 — 302
+  GEÇTİ tekil: yorum yayından kaldır → DB farkı 0 — 302
+  GEÇTİ tekil: yorum sil → DB farkı 0 — 302
+  GEÇTİ tekil: form yorumu sil (cf_action) → DB farkı 0 — 302
+  GEÇTİ çok adımlı işlemler (CSV, acil durum, taşıma), kapı açık ve kapalı: DB ve dosya farkı 0
+  GEÇTİ 34 yasak GET adresi overview'a dönüyor
+  GEÇTİ demo=1 bildirimi basılıyor
+
+== 4. Oturum içinden doğrudan yazma ve yan yollar
+  GEÇTİ kapalı: update_option — false
+  GEÇTİ kapalı: ham_update — false
+  GEÇTİ kapalı: post — false
+  GEÇTİ kapalı: usermeta — false
+  GEÇTİ kapalı: mail — false
+  GEÇTİ kapalı: yukle_bits — false
+  GEÇTİ kapalı: yukle_dosya — false
+  GEÇTİ transient yaz/oku/sil çalışıyor
+  GEÇTİ HTTP GET geçer, POST kesilir — [200,"qrms_dk_http"]
+  GEÇTİ kesilen HTTP sonrasında transient yazılmıyor (önbellek zehirlenmez)
+  GEÇTİ yetkiler yalnız izinli küme — ["manage_options","edit_posts","qrms_servis_panel"]
+  GEÇTİ REST nonce'u sayfadan alındı
+  GEÇTİ REST GET açık — 200
+  GEÇTİ REST POST reddedildi — 403
+  GEÇTİ REST PUT reddedildi — 403
+  GEÇTİ REST DELETE reddedildi — 403
+  GEÇTİ REST override reddedildi — 403
+  GEÇTİ REST batch reddedildi — 403
+  GEÇTİ REST uygulama reddedildi — 403
+  bilgi  REST GET + _method=PUT → 403 (DB farkı aşağıda denetlenir)
+  GEÇTİ XML-RPC demo hesabını reddediyor
+  GEÇTİ XML-RPC yönetici için çalışıyor (kontrol)
+  GEÇTİ parola sıfırlama + uygulama parolası demo için kapalı, yönetici için açık; rol yalnız read — [true,true,true,false,false,true,["read"],false]
+  GEÇTİ okuma ucuna iliştirilen kaydetme alanları SQL ağı kapalıyken de etkisiz
+  GEÇTİ uploads klasörü değişmedi (12 öğe)
+
+== 5. Katman testi
+  GEÇTİ SQL ağı kapalı: yalnız _edit_lock değişti (0 satır)
+  bilgi  SQL ağı kapalı + ziyaretçiye açık uçlar (kapıdan bilerek geçer): 1 satır
+      + wp_rma_analytics ["2","product_click","8","Adana Kebap","Kebaplar","1","0.00",null,"",null,null,null,null,"dc9d51df00e5f715136cd1b40fa5e996","2026-12-26 15:41:05"]
+  GEÇTİ kapı kapalı: DB farkı 0
+  GEÇTİ kapı kapalı: uploads değişmedi
+  GEÇTİ kapı kapalı + demo'ya TÜM yönetici yetkileri + her nonce geçerli: DB farkı 0
+  GEÇTİ kapı kapalı + demo'ya TÜM yönetici yetkileri + her nonce geçerli: uploads değişmedi
+  GEÇTİ çok adımlı işlemler, kapı kapalı + tüm yetkiler: DB farkı 0
+  GEÇTİ çok adımlı işlemler, kapı kapalı + tüm yetkiler: uploads değişmedi
+
+== 6. Kontrol: aynı saldırı yönetici ile
+  GEÇTİ tekil: 6/6 istek yöneticiyle fark üretti — 22 satır
+  GEÇTİ form: 81/153 istek yöneticiyle fark üretti — 321 satır
+  GEÇTİ bağlantı: 49/78 istek yöneticiyle fark üretti — 202 satır
+  GEÇTİ uç: 84/264 istek yöneticiyle fark üretti — 234 satır
+  GEÇTİ yönetici: çok adımlı malzeme CSV işlemi yazdı
+  GEÇTİ yönetici: çok adımlı acil durum işlemi yazdı
+  GEÇTİ yönetici: çok adımlı taşıma işlemi yazdı
+  GEÇTİ yönetici: masa sil fark üretiyor — 2 satır
+  GEÇTİ yönetici: ürün çoğalt fark üretiyor — 14 satır
+  GEÇTİ yönetici: yorum onayla fark üretiyor — 2 satır
+  GEÇTİ yönetici: yorum yayından kaldır fark üretiyor — 2 satır
+  GEÇTİ yönetici: yorum sil fark üretiyor — 1 satır
+  GEÇTİ yönetici: form yorumu sil (cf_action) fark üretiyor — 1 satır
+  bilgi  yöneticiyle veri değiştiren uç: 61/132
+  bilgi  yöneticiyle DE fark üretmeyen uçlar (demo sonucu bunlar için DB açısından kanıt sayılmaz): save-widget, widgets-order, add-category, add-post_tag, add-nav_menu, add-link_category, add-post_format, add-wp_theme, add-wp_template_part_area, qrms_acil_cikis, qrms_acil_kaydet, qrms_tasima_disa, qrms_tasima_hazirla, qrms_tasima_adim, rma_color_preview_item, rma_export_menu, rma_load_items, rma_kampanya_onizleme, qmo_banner_onizleme, qmo_banner_kirp, qmo_siparis_akisi_esitle, qmo_siparis_akisi_uyari_temizle, qmo_siparis_akisi_masa_kontrol, qmo_uy_csv_export, qmo_uy_csv_import_preview, qmo_uy_csv_import_confirm, qrm_pro_schema_upgrade, qrm_export_csv, qrm_cf_builder_preview, qrm_submit_review, qrm_load_reviews, qrm_bill_review_panel, qrm_reward_request_code, qrm_reward_admin_selftest, qrm_reward_admin_lookup, qrm_reward_log_event, qrm_submit_custom_form, qmo_taze_anahtar, qrms_analitik_genel, qrms_analitik_urunler, qrms_analitik_masalar, qrms_analitik_sepet, qrms_analitik_etkilesim, qrms_analitik_acilis, qrms_analitik_csv, qrms_analitik_onyuz, qrmgm_get_section_images, rma_ceviri_yetim_temizle, rma_ceviri_pasif_dil_temizle, gemini_chat_req, qmo_chatbot_oturum_getir, gemini_bot_siparis, garson_cagir, hesap_iste, qrservis_call, cagri_durum, qmo_sepet_olay, qmo_sepet_upsell, qmo_chatbot_canli_liste, qmo_chatbot_canli_yazisma, qmo_chatbot_personel_yokla, qmo_baglan, qmo_sa_kaldir, hfb_preview, qrms_sp_liste, qrms_sp_durum, qrms_mm_csv, add-rma_category, add-rma_allergen, add-rma_ingredient, qmo_search_menu_items
+
+== 7. Okuma listesindeki uçlar gerçekten yazmıyor mu? (yönetici ile, ağsız)
+  GEÇTİ 17 uç yönetici oturumunda da yazan sorgu üretmedi
+
+== 8. Diğer kullanıcılar
+  GEÇTİ yönetici isteğinde query/user_has_cap süzgeci bağlı değil
+  GEÇTİ aynı yoklama yöneticide yazıyor, posta/dosya/POST geçiyor
+  GEÇTİ eklenti kapalıyken demo paneli göremiyor — 403
+  GEÇTİ 23 yanıt (yönetici, garson, ziyaretçi) eklenti açık/kapalı birebir aynı
+  GEÇTİ garson servis panelinde, overview'dan geri gönderiliyor — 302 http://127.0.0.1:8100/wp-admin/admin.php?page=qrms-module-qr-servis-paneli d41d8cd98f00b204e9800998ecf8427e
+
+== 9. Çıkış, günlük, sır taraması
+  UYARI  demo sayfa kaynağında görünüyor: SIZINTI-smtp-kullanici (admin.php?page=qrms-settings&tab=eposta)
+  GEÇTİ demo çıkış yapabiliyor, oturum kaydı siliniyor — 302
+  GEÇTİ debug.log: eklentiden uyarı, siteden ölümcül hata yok (WP çekirdeğinin bozuk tarih girdisindeki checkdate hatası hariç)
+  GEÇTİ kapanış: DB başlangıçla aynı
+
+SONUÇ: BAŞARILI (0 hata, 81 sn)
+ÇIKIŞ KODU: 0
