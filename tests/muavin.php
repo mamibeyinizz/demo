@@ -173,3 +173,29 @@ add_action( 'admin_init', function () {
 		}, array( 'manage_options', 'edit_posts', 'qrms_servis_panel', 'delete_posts', 'delete_others_posts', 'publish_posts', 'upload_files', 'list_users', 'activate_plugins', 'unfiltered_html', 'edit_users', 'edit_theme_options' ) ) ) ) ),
 	) );
 }, 99999 );
+
+/** guvenlik.php: sohbet handler'ına ulaşan geçmiş ve IP sınırı (Gemini'ye gidilmeden döner). */
+if ( qrms_dkt_baslik( 'SOHBET' ) ) {
+	$qrms_dkt_sohbet = function () {
+		$g = json_decode( isset( $_POST['history'] ) && is_string( $_POST['history'] ) ? wp_unslash( $_POST['history'] ) : '', true );
+		wp_send_json( array(
+			'tur'      => count( (array) $g ),
+			'karakter' => array_sum( array_map( function ( $t ) { return mb_strlen( $t['parts'][0]['text'] ); }, (array) $g ) ),
+			'sinir'    => apply_filters( 'qmo_chatbot_ip_saatlik_limit', 400 ),
+		) );
+	};
+	add_action( 'wp_ajax_gemini_chat_req', $qrms_dkt_sohbet, 1 );
+	add_action( 'wp_ajax_nopriv_gemini_chat_req', $qrms_dkt_sohbet, 1 );
+}
+
+/** guvenlik.php: analiz satırı ana eklentinin 32 kilit şeridinin her biri altında yazılır. */
+if ( qrms_dkt_baslik( 'KILIT' ) ) {
+	add_action( 'init', function () {
+		for ( $i = 0; $i < 200; $i++ ) {
+			qmo_kilitli_calistir( "dkt$i", function () {
+				QRMS_Analitik::kaydet( array( 'event_type' => 'menu_view' ) );
+			} );
+		}
+		wp_die( 'bitti', '', 200 );
+	}, 100 );
+}

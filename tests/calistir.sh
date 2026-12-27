@@ -4,7 +4,7 @@ set -uo pipefail
 cd "$(dirname "$0")"
 export WP_SURUM="${WP_SURUM:-7.2}" KOK="${KOK:-/tmp/qrms-dk-test}" PORT="${PORT:-8099}"
 {
-	./kur.sh && php sql-birim.php && php test.php && php uclar.php && ./zip.sh
+	./kur.sh && php sql-birim.php && php test.php && php uclar.php && ./zip.sh && ./kur.sh && php guvenlik.php
 	K=$?
 	# Tarayıcı testi (Node + Playwright). Sunucu testi kaldıysa atlanır.
 	if [ "$K" -eq 0 ]; then

@@ -177,7 +177,20 @@ class QRMS_DK_Kilit {
 	 * @return void
 	 */
 	public static function kapi() {
-		if ( ! self::aktif() || ! is_admin() || QRMS_DK_Istek::guvenli_istek() ) {
+		if ( ! self::aktif() ) {
+			return;
+		}
+
+		// wp-cron.php demo çereziyle çağrılabilir. Yazma kesildiği için olaylar kuyruktan
+		// düşmez; lisans denetimi gibi dış istekler her çağrıda yinelenirdi.
+		if ( wp_doing_cron() ) {
+			exit;
+		}
+
+		// Stok yedek kontrolü "yapıldı" işaretini koyar ama yazamaz; ziyaretçinin turunu yerdi.
+		remove_action( 'init', array( 'RMA_Urunum_Yok_Cron', 'sayfa_yuku_yedek_kontrol' ), 20 );
+
+		if ( ! is_admin() || QRMS_DK_Istek::guvenli_istek() ) {
 			return;
 		}
 

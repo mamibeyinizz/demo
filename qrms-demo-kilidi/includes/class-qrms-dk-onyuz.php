@@ -33,6 +33,15 @@ final class QRMS_DK_Onyuz {
 	/** Kısa devre yapılan REST rotaları (WordPress'in kendi eşleştirmesiyle: harf duyarsız). */
 	const REST = '@^/(qrservis/v1/order|qrms/v1/paket-siparis)/*\s*$@i';
 
+	/** Herkese açık uçlardan yazılabilecek analiz satırı: IP başına saatlik ve site genelinde günlük. */
+	const ANALITIK_SAATLIK = 300;
+	const ANALITIK_GUNLUK  = 5000;
+
+	/** Sohbet sınırları: IP başına saatlik soru, Gemini'ye giden geçmiş turu ve tur başı karakter. */
+	const SOHBET_SAATLIK = 30;
+	const SOHBET_TUR     = 8;
+	const SOHBET_KARAKTER = 600;
+
 	/**
 	 * Demo sitesi mi?
 	 *
@@ -210,9 +219,106 @@ final class QRMS_DK_Onyuz {
 	 * @return void
 	 */
 	public static function sohbet() {
-		if ( ! self::yonetici_mi() ) {
-			add_filter( 'query', array( __CLASS__, 'sohbet_sorgusu' ) );
+		if ( self::yonetici_mi() ) {
+			return;
 		}
+
+		add_filter( 'query', array( __CLASS__, 'sohbet_sorgusu' ) );
+		add_filter( 'qmo_chatbot_ip_saatlik_limit', array( __CLASS__, 'sohbet_siniri' ), PHP_INT_MAX );
+
+		// Geçmişi istemci gönderir ve her turu Gemini faturasına yazılır (ana eklentinin tavanı 20 x 4000).
+		// phpcs:ignore WordPress.Security -- yalnız kısaltılır; temizliği handler yapar.
+		if ( isset( $_POST['history'] ) ) {
+			$_POST['history'] = wp_slash( self::gecmis_kisalt( wp_unslash( $_POST['history'] ) ) );
+		}
+	}
+
+	/**
+	 * @param mixed $sinir Ana eklentinin sınırı (0 = sınırsız).
+	 * @return int
+	 */
+	public static function sohbet_siniri( $sinir ) {
+		return (int) $sinir > 0 ? min( (int) $sinir, self::SOHBET_SAATLIK ) : self::SOHBET_SAATLIK;
+	}
+
+	/**
+	 * @param mixed $ham JSON geçmiş.
+	 * @return string
+	 */
+	private static function gecmis_kisalt( $ham ) {
+		$gecmis = is_string( $ham ) ? json_decode( $ham, true ) : null;
+		$kisa   = array();
+
+		foreach ( is_array( $gecmis ) ? array_slice( $gecmis, -self::SOHBET_TUR ) : array() as $tur ) {
+			$metin  = isset( $tur['parts'][0]['text'] ) && is_string( $tur['parts'][0]['text'] ) ? $tur['parts'][0]['text'] : '';
+			$kisa[] = array(
+				'role'  => isset( $tur['role'] ) && 'model' === $tur['role'] ? 'model' : 'user',
+				'parts' => array( array( 'text' => mb_substr( $metin, 0, self::SOHBET_KARAKTER ) ) ),
+			);
+		}
+
+		return (string) wp_json_encode( $kisa );
+	}
+
+	/**
+	 * Sabit pencereli sayaç. Ana eklentinin qmo_sayac_arttir'ı kullanılmaz: sipariş yolu analiz
+	 * satırını onun kilidi altında yazar (iç içe flock kendini kilitler) ve aynı istekteki ikinci
+	 * artış önbellekten okuyup eşzamanlı artışları ezer.
+	 *
+	 * @param string $anahtar Transient adı.
+	 * @param int    $sure    Pencere (saniye).
+	 * @return int
+	 */
+	private static function say( $anahtar, $sure ) {
+		if ( wp_using_ext_object_cache() ) {
+			wp_cache_add( $anahtar, 0, 'qrms_dk', $sure );
+			return (int) wp_cache_incr( $anahtar, 1, 'qrms_dk' );
+		}
+
+		$kilit = @fopen( get_temp_dir() . 'qrms-dk-analiz.lock', 'c' );
+		if ( $kilit ) {
+			flock( $kilit, LOCK_EX );
+		}
+
+		wp_cache_delete( '_transient_' . $anahtar, 'options' );
+		wp_cache_delete( '_transient_timeout_' . $anahtar, 'options' );
+
+		$k = get_transient( $anahtar );
+		if ( ! isset( $k['n'], $k['t'] ) || time() - $k['t'] >= $sure ) {
+			$k = array( 'n' => 0, 't' => time() );
+		}
+		++$k['n'];
+		set_transient( $anahtar, $k, max( 1, $sure - ( time() - $k['t'] ) ) );
+
+		if ( $kilit ) {
+			fclose( $kilit );
+		}
+
+		return $k['n'];
+	}
+
+	/**
+	 * Analiz satırı kotası. Kota dolunca ekleme etkisiz bir sorguya döner: uç yanıt vermeyi
+	 * sürdürür, ana eklenti de her satır için hata günlüğü yazmaz.
+	 *
+	 * @param string $sql Sorgu.
+	 * @return string
+	 */
+	public static function analitik_kotasi( $sql ) {
+		global $wpdb;
+
+		if ( ! is_string( $sql ) || 0 !== strncasecmp( ltrim( $sql ), 'INSERT', 6 )
+			|| ! preg_match( '/^\s*INSERT(?:\s+IGNORE)?\s+INTO\s+`?' . preg_quote( $wpdb->prefix, '/' ) . 'rma_analytics`?(?![a-z0-9_])/i', $sql )
+			|| ! function_exists( 'qmo_ip_hash' ) ) {
+			return $sql;
+		}
+
+		if ( self::say( 'qrms_dk_an_' . qmo_ip_hash(), HOUR_IN_SECONDS ) > self::ANALITIK_SAATLIK
+			|| self::say( 'qrms_dk_an_gun', DAY_IN_SECONDS ) > self::ANALITIK_GUNLUK ) {
+			return 'SELECT 0 FROM DUAL WHERE 0';
+		}
+
+		return $sql;
 	}
 
 	/**
@@ -236,6 +342,11 @@ final class QRMS_DK_Onyuz {
 	public static function ziyaretci_hazirla() {
 		if ( self::yonetici_mi() ) {
 			return;
+		}
+
+		// Cron ve WP-CLI ziyaretçi değildir (örnek veri binlerce satır ekler).
+		if ( ! wp_doing_cron() && ! ( defined( 'WP_CLI' ) && WP_CLI ) ) {
+			add_filter( 'query', array( __CLASS__, 'analitik_kotasi' ) );
 		}
 
 		remove_all_actions( 'rma_arama_bulunamadi' );

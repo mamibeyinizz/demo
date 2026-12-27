@@ -41,8 +41,18 @@ Gereksinim: WordPress 6.0+, PHP 7.4+, QR Menu Suite.
 - Demo sitede analiz saklama süresi sepet ve açılış olayları için 31 güne çıkar.
 - **Eklentiyi kaldırmadan önce `temizle` çalıştırın.** Kaldırma yalnız rolü siler.
 
+## Demo sitede uygulanan üst sınırlar
+
+Yalnız sabit açıkken ve yönetici dışındakiler için:
+
+- Analiz satırı: IP başına saatte 300, site genelinde günde 5000. Dolunca istekler yanıt vermeyi sürdürür, satır yazılmaz.
+- Sohbet: IP başına saatte 30 soru; geçmişin son 8 turu, tur başı 600 karakter. Günlük toplam sınırı yine 9. adımdaki ayardır.
+
 ## Bilinen sınırlar
 
+- Sohbet maliyeti sınırlanır, sıfırlanmaz: birkaç IP günlük sınırı doldurup sohbeti gün sonuna kadar kapatabilir. Google tarafında da kota/bütçe sınırı koyun.
+- Sayaçlar `REMOTE_ADDR` kullanır. CDN ya da ters vekil arkasında gerçek ziyaretçi IP'si sunucuya iletilmiyorsa sınır tüm ziyaretçilere ortak olur.
+- Demo hesabı sohbet Firebase proje kimliğini, splash Wi-Fi şifresini ve giriş ayarındaki özel adresi ekranda görür. Gerçek değer yazmayın.
 - Servis Paneli Firebase olmadan yapılandırma uyarısında kalır; örnek çağrı listesi ekrana gelmez.
 - Ödül kodu "Sorgula" demo hesabına kapalıdır.
 - Canlı sohbet, reçete ve görsel düzenleme pencerelerinde "Kaydet" sonrası yazdığınız metin kutuda kalır; kaydedilmez.
