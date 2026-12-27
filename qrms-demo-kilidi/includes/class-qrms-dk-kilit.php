@@ -346,6 +346,12 @@ class QRMS_DK_Kilit {
 	 * @return mixed
 	 */
 	public static function rest( $sonuc, $sunucu, $istek ) {
+		// Demo sitesinin iki sipariş rotası: handler çalışmaz, kısa devre yanıtı kazanır.
+		$yanit = QRMS_DK_Onyuz::rest_yaniti( $istek );
+		if ( $yanit ) {
+			return $yanit;
+		}
+
 		if ( ! self::aktif() || in_array( $istek->get_method(), array( 'GET', 'HEAD', 'OPTIONS' ), true ) ) {
 			return $sonuc;
 		}

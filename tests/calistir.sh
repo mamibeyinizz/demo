@@ -9,7 +9,8 @@ export WP_SURUM="${WP_SURUM:-7.2}" KOK="${KOK:-/tmp/qrms-dk-test}" PORT="${PORT:
 	# Tarayıcı testi (Node + Playwright). Sunucu testi kaldıysa atlanır.
 	if [ "$K" -eq 0 ]; then
 		if NODE_PATH="${NODE_PATH:-$(npm root -g 2>/dev/null)}" node -e "require('playwright')" 2>/dev/null; then
-			./kur.sh && NODE_PATH="${NODE_PATH:-$(npm root -g)}" node arayuz.js; K=$?
+			./kur.sh && NODE_PATH="${NODE_PATH:-$(npm root -g)}" node arayuz.js \
+				&& ./kur.sh && php onyuz.php && NODE_PATH="${NODE_PATH:-$(npm root -g)}" node arayuz-onyuz.js; K=$?
 		else
 			echo "ARAYÜZ TESTİ ÇALIŞTIRILMADI: node veya playwright yok"; K=1
 		fi

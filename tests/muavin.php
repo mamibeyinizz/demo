@@ -13,6 +13,26 @@ if ( ! defined( 'QRMS_DK_TEST' ) ) {
 	return;
 }
 
+// Demo sitesi sabiti: KOK/demo-site dosyası varsa (testler açıp kapatır).
+if ( ! defined( 'QRMS_DK_DEMO_SITE' ) && file_exists( dirname( ABSPATH ) . '/demo-site' ) ) {
+	define( 'QRMS_DK_DEMO_SITE', true );
+}
+
+// Dışarı çıkma ve e-posta denemeleri: KOK/dis.log.
+function qrms_dkt_dis( $satir ) {
+	file_put_contents( dirname( ABSPATH ) . '/dis.log', $satir . "\n", FILE_APPEND );
+}
+add_filter( 'pre_http_request', function ( $on, $args, $url ) {
+	if ( false === strpos( $url, '127.0.0.1' ) && false === strpos( $url, 'wordpress.org' ) ) {
+		qrms_dkt_dis( 'http ' . strtok( $url, '?' ) );
+	}
+	return $on;
+}, 1, 3 );
+add_filter( 'pre_wp_mail', function ( $on, $m ) {
+	qrms_dkt_dis( 'mail ' . $m['subject'] );
+	return $on;
+}, 1, 2 );
+
 function qrms_dkt_baslik( $ad ) {
 	return isset( $_SERVER[ 'HTTP_X_DK_' . $ad ] ) ? $_SERVER[ 'HTTP_X_DK_' . $ad ] : '';
 }
