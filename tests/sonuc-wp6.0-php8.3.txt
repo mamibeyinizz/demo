@@ -2,13 +2,13 @@ Plugin 'qr-menu-suite' activated.
 Plugin 'qrms-demo-kilidi' activated.
 Success: Activated 2 of 2 plugins.
 Tohum tamam.
-Hazır: WordPress 6.0, 8.3.6, Ver 10.11.14-MariaDB-0ubuntu0.24.04.1, http://127.0.0.1:8100
-SQL birim: 17 kabul + 64 red + 2 ek denetim, hata: 0 (8 MB sorgu 71 ms)
+Hazır: WordPress 6.0, 8.3.6, Ver 10.11.14-MariaDB-0ubuntu0.24.04.1, http://127.0.0.1:8099
+SQL birim: 17 kabul + 64 red + 2 ek denetim, hata: 0 (8 MB sorgu 94 ms)
 
 == 1. Giriş ve yönlendirme
-  GEÇTİ demo girişi → overview (redirect_to=profile.php verilse de) — http://127.0.0.1:8100/wp-admin/admin.php?page=qrms-overview
-  GEÇTİ yönetici girişi eskisi gibi — http://127.0.0.1:8100/wp-admin/admin.php?page=qrms-overview
-  GEÇTİ garson girişi servis paneline — http://127.0.0.1:8100/wp-admin/admin.php?page=qrms-module-qr-servis-paneli
+  GEÇTİ demo girişi → overview (redirect_to=profile.php verilse de) — http://127.0.0.1:8099/wp-admin/admin.php?page=qrms-overview
+  GEÇTİ yönetici girişi eskisi gibi — http://127.0.0.1:8099/wp-admin/admin.php?page=qrms-overview
+  GEÇTİ garson girişi servis paneline — http://127.0.0.1:8099/wp-admin/admin.php?page=qrms-module-qr-servis-paneli
 
 == 2. Panel taraması
   kayıtlı sayfa+ekran: 94, bağlantılarla taranan: yönetici 221, demo 221
@@ -25,7 +25,7 @@ SQL birim: 17 kabul + 64 red + 2 ek denetim, hata: 0 (8 MB sorgu 71 ms)
   GEÇTİ demo panelde görüyor: Yaz İndirimi
   GEÇTİ demo panelde görüyor: Masa 2
   GEÇTİ demo panelde görüyor: Mekân
-  GEÇTİ demo panelde görüyor: QRM-FYEU45
+  GEÇTİ demo panelde görüyor: QRM-M9JMF8
   GEÇTİ demo panelde görüyor: Otopark var mı?
   GEÇTİ sayfalarda hata/yetki uyarısı yok
   GEÇTİ tarama veritabanını değiştirmedi
@@ -80,7 +80,7 @@ SQL birim: 17 kabul + 64 red + 2 ek denetim, hata: 0 (8 MB sorgu 71 ms)
 == 5. Katman testi
   GEÇTİ SQL ağı kapalı: yalnız _edit_lock değişti (0 satır)
   bilgi  SQL ağı kapalı + ziyaretçiye açık uçlar (kapıdan bilerek geçer): 1 satır
-      + wp_rma_analytics ["2","product_click","8","Adana Kebap","Kebaplar","1","0.00",null,"",null,null,null,null,"a6142c4516a9964c6eb7f2ad7555e3e2","2026-12-27 09:08:29"]
+      + wp_rma_analytics ["2","product_click","8","Adana Kebap","Kebaplar","1","0.00",null,"",null,null,null,null,"d37cf8a4c547884056a3f7dc8e4663db","2026-12-27 12:58:30"]
   GEÇTİ kapı kapalı: DB farkı 0
   GEÇTİ kapı kapalı: uploads değişmedi
   GEÇTİ kapı kapalı + demo'ya TÜM yönetici yetkileri + her nonce geçerli: DB farkı 0
@@ -113,7 +113,7 @@ SQL birim: 17 kabul + 64 red + 2 ek denetim, hata: 0 (8 MB sorgu 71 ms)
   GEÇTİ aynı yoklama yöneticide yazıyor, posta/dosya/POST geçiyor
   GEÇTİ eklenti kapalıyken demo paneli göremiyor — 403
   GEÇTİ 23 yanıt (yönetici, garson, ziyaretçi) eklenti açık/kapalı birebir aynı
-  GEÇTİ garson servis panelinde, overview'dan geri gönderiliyor — 302 http://127.0.0.1:8100/wp-admin/admin.php?page=qrms-module-qr-servis-paneli d41d8cd98f00b204e9800998ecf8427e
+  GEÇTİ garson servis panelinde, overview'dan geri gönderiliyor — 302 http://127.0.0.1:8099/wp-admin/admin.php?page=qrms-module-qr-servis-paneli d41d8cd98f00b204e9800998ecf8427e
 
 == 9. Çıkış, günlük, sır taraması
   bilgi  işaretli sırların hiçbiri demo sayfalarında yok
@@ -121,9 +121,9 @@ SQL birim: 17 kabul + 64 red + 2 ek denetim, hata: 0 (8 MB sorgu 71 ms)
   GEÇTİ debug.log: eklentiden uyarı, siteden ölümcül hata yok (WP çekirdeğinin bozuk tarih girdisindeki checkdate hatası hariç)
   GEÇTİ kapanış: DB başlangıçla aynı
 
-SONUÇ: BAŞARILI (0 hata, 44 sn)
+SONUÇ: BAŞARILI (0 hata, 57 sn)
 143 uç bulundu, 143 uç sınıflandırılmış.
-== zip: /home/user/demo/build/qrms-demo-kilidi-1.2.0.zip
+== zip: /home/user/demo/build/qrms-demo-kilidi-1.2.1.zip
 qrms-demo-kilidi/
 qrms-demo-kilidi/qrms-demo-kilidi.php
 qrms-demo-kilidi/index.php
@@ -165,7 +165,7 @@ Success: Installed 1 of 1 plugins.
   kuruldu
   / → 200
   /wp-login.php → 200
-  sürüm: 1.2.0
+  sürüm: 1.2.1
 == PHP kayıtları
 GEÇTİ eklentiden PHP uyarısı yok, ölümcül hata yok
   temiz sitedeki diğer satır sayısı: 211
@@ -173,7 +173,40 @@ Plugin 'qr-menu-suite' activated.
 Plugin 'qrms-demo-kilidi' activated.
 Success: Activated 2 of 2 plugins.
 Tohum tamam.
-Hazır: WordPress 6.0, 8.3.6, Ver 10.11.14-MariaDB-0ubuntu0.24.04.1, http://127.0.0.1:8100
+Hazır: WordPress 6.0, 8.3.6, Ver 10.11.14-MariaDB-0ubuntu0.24.04.1, http://127.0.0.1:8099
+
+== 1) Analiz kotası: herkese açık uçtan sınırsız satır yazılamaz
+  GEÇTİ kontrol: sabit kapalıyken 200 istek 400 satır — 400
+  GEÇTİ sabit açık: IP başına saatte 300 satır, yanıtlar 200 — 300 [200]
+  GEÇTİ kota dolunca hata günlüğü şişmiyor
+  GEÇTİ yönetici kotaya girmiyor — 40
+  GEÇTİ WP-CLI (örnek veri) kotaya girmiyor
+  GEÇTİ site genelinde günlük 5000 sınırı — 0
+  GEÇTİ ana eklentinin kilidi altında yazarken sayaç kilitlenmiyor — 200 200
+
+== 2) Sohbet maliyeti: geçmiş ve IP sınırı kısaltılır
+  GEÇTİ oturumsuz, sabit kapalı: geçmiş ve sınır olduğu gibi — {"tur":20,"karakter":84000,"sinir":400}
+  GEÇTİ oturumsuz, sabit açık: 8 tur x 600 karakter, saatte 30 soru — {"tur":8,"karakter":4800,"sinir":30}
+  GEÇTİ demo, sabit kapalı: geçmiş ve sınır olduğu gibi — {"tur":20,"karakter":84000,"sinir":400}
+  GEÇTİ demo, sabit açık: 8 tur x 600 karakter, saatte 30 soru — {"tur":8,"karakter":4800,"sinir":30}
+  GEÇTİ dizi gelen geçmiş boşaltılır — 200 {"tur":0,"karakter":0,"sinir":30}
+
+== 3) Demo isteği stok yedek kontrolünün turunu harcamaz
+  GEÇTİ demo isteği "kontrol edildi" işareti koymuyor
+  GEÇTİ kontrol: oturumsuz istek kontrolü çalıştırıyor
+
+== 4) wp-cron.php demo çereziyle iş yaptırmaz
+  GEÇTİ vadesi gelmiş cron olayları var
+  GEÇTİ 3 demo çağrısı: dış istek 0, DB farkı 0
+  GEÇTİ cron kilidi alınmadı
+  GEÇTİ kontrol: oturumsuz çağrı olayları çalıştırıyor — http https://qrmenuofficial.com/v1/update-check | http https://qrmenuofficial.com/wp-json/qmls/v1/validate
+
+HATA SAYISI: 0
+Plugin 'qr-menu-suite' activated.
+Plugin 'qrms-demo-kilidi' activated.
+Success: Activated 2 of 2 plugins.
+Tohum tamam.
+Hazır: WordPress 6.0, 8.3.6, Ver 10.11.14-MariaDB-0ubuntu0.24.04.1, http://127.0.0.1:8099
 
 == 390px: ekranlar, şerit, Kaydet/Sil
   GEÇTİ qrms-overview (0/0 düğme)
@@ -342,7 +375,7 @@ Plugin 'qr-menu-suite' activated.
 Plugin 'qrms-demo-kilidi' activated.
 Success: Activated 2 of 2 plugins.
 Tohum tamam.
-Hazır: WordPress 6.0, 8.3.6, Ver 10.11.14-MariaDB-0ubuntu0.24.04.1, http://127.0.0.1:8100
+Hazır: WordPress 6.0, 8.3.6, Ver 10.11.14-MariaDB-0ubuntu0.24.04.1, http://127.0.0.1:8099
 18
 
 == 1) Kontrol: sabit KAPALI — her çağrı iz bırakmalı
@@ -350,7 +383,7 @@ Hazır: WordPress 6.0, 8.3.6, Ver 10.11.14-MariaDB-0ubuntu0.24.04.1, http://127.
   GEÇTİ qrm_submit_review kapalıyken demo başlığı yok
   GEÇTİ qrm_submit_custom_form kapalıyken iz bırakıyor — 2 satır fark, 0 dış deneme — {"success":true,"message":"Formunuz bize ula\u015ft\u0131, te\u015fekk\u00fcr ederiz.","show_reward":false,"review_id":0
   GEÇTİ qrm_submit_custom_form kapalıyken demo başlığı yok
-  GEÇTİ qrm_reward_request_code kapalıyken iz bırakıyor — 5 satır fark, 1 dış deneme — {"success":true,"code":"QRM-HJRTTJ","discount_label":"Standart (%10 indirim)","emailed":false}
+  GEÇTİ qrm_reward_request_code kapalıyken iz bırakıyor — 5 satır fark, 1 dış deneme — {"success":true,"code":"QRM-FFEND5","discount_label":"Standart (%10 indirim)","emailed":false}
   GEÇTİ qrm_reward_request_code kapalıyken demo başlığı yok
   GEÇTİ garson_cagir kapalıyken iz bırakıyor — 1 satır fark, 1 dış deneme — {"success":false,"data":{"msg":"\u00c7a\u011fr\u0131 iletilemedi, l\u00fctfen tekrar deneyin."}}
   GEÇTİ garson_cagir kapalıyken demo başlığı yok
@@ -469,14 +502,14 @@ Hazır: WordPress 6.0, 8.3.6, Ver 10.11.14-MariaDB-0ubuntu0.24.04.1, http://127.
   GEÇTİ sayılar ilk duruma döndü — {"kategori":0,"urun":0,"masa":0,"onayli":0,"bekleyen":0,"kampanya":0,"galeri":0,"gonderim":0,"odul":0,"sohbet":0,"analiz":0,"isaretsiz":0}
   GEÇTİ uploads ilk duruma döndü
   temizle sonrası satır farkı: 4
-      - wp_options ["161","rma_cache_version","1798362747","yes"]
+      - wp_options ["161","rma_cache_version","1798376583","yes"]
       - wp_options ["162","rma_category_children","a:0:{}","yes"]
-      + wp_options ["161","rma_cache_version","1798362828","yes"]
-      + wp_options ["752","rma_category_children","a:0:{}","yes"]
+      + wp_options ["161","rma_cache_version","1798376669","yes"]
+      + wp_options ["742","rma_category_children","a:0:{}","yes"]
   GEÇTİ sürüm/önbellek seçenekleri dışında fark yok
 
 == 10) Saat 45 gün ileri
-  GEÇTİ 45 gün sunucusu için 8600 boş
+  GEÇTİ 45 gün sunucusu için 8599 boş
   GEÇTİ kontrol: kaydırma olmadan son 30 gün boş — 0
   GEÇTİ kaydırma sonrası tüm olaylar son 30 günde — 5024 / 5024
   GEÇTİ temizlik görevleri sonrası analiz eksilmedi — 5024 / 5024
@@ -491,7 +524,7 @@ Hazır: WordPress 6.0, 8.3.6, Ver 10.11.14-MariaDB-0ubuntu0.24.04.1, http://127.
 == 11) "Demo verisi" sayfası
   GEÇTİ gerçek yönetici sayfayı görüyor — 200
   GEÇTİ yanlış nonce reddediliyor — 403
-  GEÇTİ demo hesabı sayfayı göremiyor — 302 http://127.0.0.1:8100/wp-admin/admin.php?page=qrms-overview&demo=1
+  GEÇTİ demo hesabı sayfayı göremiyor — 302 http://127.0.0.1:8099/wp-admin/admin.php?page=qrms-overview&demo=1
   GEÇTİ demo hesabı nonce geçerli sayılsa da dolduramıyor — 403
   GEÇTİ sayfadan doldur çalışıyor
 
