@@ -81,8 +81,10 @@ function uclar() {
 		'garson_cagir' => array( true, function ( $n ) { return ajax_istek( array( 'action' => 'garson_cagir', 'nonce' => $n['qmo'] ) ); }, $cag ),
 		'hesap_iste' => array( true, function ( $n ) { return ajax_istek( array( 'action' => 'hesap_iste', 'nonce' => $n['qmo'] ) ); }, $cag ),
 		'qrservis_call' => array( true, function ( $n ) { return ajax_istek( array( 'action' => 'qrservis_call', 'nonce' => $n['qmo'], 'tip' => 'garson' ) ); }, $cag ),
+		// idempotency_key yok: ana eklenti (1.5.2) anahtarlı siparişi flock altında işlerken 32 şeritten
+		// birini yeniden kilitler; 1/32 olasılıkla süreç kendini kilitler ve test takılır.
 		'gemini_bot_siparis' => array( true, function ( $n ) use ( $T ) {
-			return ajax_istek( array( 'action' => 'gemini_bot_siparis', 'nonce' => $n['qmo'], 'idempotency_key' => '11111111-1111-4111-8111-111111111111', 'items' => json_encode( array( array( 'urunAdi' => 'Adana Kebap', 'adet' => 1, 'itemId' => $T['urun'][0] ) ) ) ) );
+			return ajax_istek( array( 'action' => 'gemini_bot_siparis', 'nonce' => $n['qmo'], 'items' => json_encode( array( array( 'urunAdi' => 'Adana Kebap', 'adet' => 1, 'itemId' => $T['urun'][0] ) ) ) ) );
 		}, function ( $j ) use ( $msg ) { return ! empty( $j['success'] ) && $msg === ( $j['data']['mesaj'] ?? '' ); } ),
 		'rest:order' => array( true, function ( $n ) use ( $T ) {
 			return rest_istek( '/qrservis/v1/order', array( 'dil' => 'tr', 'items' => array( array( 'urunAdi' => 'Adana Kebap', 'adet' => 1, 'itemId' => $T['urun'][0] ) ) ), array( 'X-WP-Nonce: ' . $n['rest'] ) );
