@@ -3,7 +3,7 @@ Plugin 'qrms-demo-kilidi' activated.
 Success: Activated 2 of 2 plugins.
 Tohum tamam.
 Hazır: WordPress 7.2, 8.3.6, Ver 10.11.14-MariaDB-0ubuntu0.24.04.1, http://127.0.0.1:8099
-SQL birim: 17 kabul + 64 red + 2 ek denetim, hata: 0 (8 MB sorgu 75 ms)
+SQL birim: 17 kabul + 64 red + 2 ek denetim, hata: 0 (8 MB sorgu 74 ms)
 
 == 1. Giriş ve yönlendirme
   GEÇTİ demo girişi → overview (redirect_to=profile.php verilse de) — http://127.0.0.1:8099/wp-admin/admin.php?page=qrms-overview
@@ -25,7 +25,7 @@ SQL birim: 17 kabul + 64 red + 2 ek denetim, hata: 0 (8 MB sorgu 75 ms)
   GEÇTİ demo panelde görüyor: Yaz İndirimi
   GEÇTİ demo panelde görüyor: Masa 2
   GEÇTİ demo panelde görüyor: Mekân
-  GEÇTİ demo panelde görüyor: QRM-8XDBAC
+  GEÇTİ demo panelde görüyor: QRM-SSQAVG
   GEÇTİ demo panelde görüyor: Otopark var mı?
   GEÇTİ sayfalarda hata/yetki uyarısı yok
   GEÇTİ tarama veritabanını değiştirmedi
@@ -80,7 +80,7 @@ SQL birim: 17 kabul + 64 red + 2 ek denetim, hata: 0 (8 MB sorgu 75 ms)
 == 5. Katman testi
   GEÇTİ SQL ağı kapalı: yalnız _edit_lock değişti (0 satır)
   bilgi  SQL ağı kapalı + ziyaretçiye açık uçlar (kapıdan bilerek geçer): 1 satır
-      + wp_rma_analytics ["2","product_click","9","Adana Kebap","Kebaplar","1","0.00",null,"",null,null,null,null,"e93c4d9961bf6374b02ee64cc24a4c4f","2026-12-27 12:50:42"]
+      + wp_rma_analytics ["2","product_click","9","Adana Kebap","Kebaplar","1","0.00",null,"",null,null,null,null,"8eab245fab9f526d9a850835914b74fa","2026-12-27 14:08:33"]
   GEÇTİ kapı kapalı: DB farkı 0
   GEÇTİ kapı kapalı: uploads değişmedi
   GEÇTİ kapı kapalı + demo'ya TÜM yönetici yetkileri + her nonce geçerli: DB farkı 0
@@ -121,7 +121,7 @@ SQL birim: 17 kabul + 64 red + 2 ek denetim, hata: 0 (8 MB sorgu 75 ms)
   GEÇTİ debug.log: eklentiden uyarı, siteden ölümcül hata yok (WP çekirdeğinin bozuk tarih girdisindeki checkdate hatası hariç)
   GEÇTİ kapanış: DB başlangıçla aynı
 
-SONUÇ: BAŞARILI (0 hata, 63 sn)
+SONUÇ: BAŞARILI (0 hata, 66 sn)
 143 uç bulundu, 143 uç sınıflandırılmış.
 == zip: /home/user/demo/build/qrms-demo-kilidi-1.2.1.zip
 qrms-demo-kilidi/
@@ -383,7 +383,7 @@ Hazır: WordPress 7.2, 8.3.6, Ver 10.11.14-MariaDB-0ubuntu0.24.04.1, http://127.
   GEÇTİ qrm_submit_review kapalıyken demo başlığı yok
   GEÇTİ qrm_submit_custom_form kapalıyken iz bırakıyor — 2 satır fark, 0 dış deneme — {"success":true,"message":"Formunuz bize ula\u015ft\u0131, te\u015fekk\u00fcr ederiz.","show_reward":false,"review_id":0
   GEÇTİ qrm_submit_custom_form kapalıyken demo başlığı yok
-  GEÇTİ qrm_reward_request_code kapalıyken iz bırakıyor — 5 satır fark, 1 dış deneme — {"success":true,"code":"QRM-2TE39R","discount_label":"Standart (%10 indirim)","emailed":false}
+  GEÇTİ qrm_reward_request_code kapalıyken iz bırakıyor — 5 satır fark, 1 dış deneme — {"success":true,"code":"QRM-X3K9YP","discount_label":"Standart (%10 indirim)","emailed":false}
   GEÇTİ qrm_reward_request_code kapalıyken demo başlığı yok
   GEÇTİ garson_cagir kapalıyken iz bırakıyor — 1 satır fark, 1 dış deneme — {"success":false,"data":{"msg":"\u00c7a\u011fr\u0131 iletilemedi, l\u00fctfen tekrar deneyin."}}
   GEÇTİ garson_cagir kapalıyken demo başlığı yok
@@ -391,7 +391,7 @@ Hazır: WordPress 7.2, 8.3.6, Ver 10.11.14-MariaDB-0ubuntu0.24.04.1, http://127.
   GEÇTİ hesap_iste kapalıyken demo başlığı yok
   GEÇTİ qrservis_call kapalıyken iz bırakıyor — 1 satır fark, 1 dış deneme — {"success":false,"data":{"msg":"\u00c7a\u011fr\u0131 iletilemedi, l\u00fctfen tekrar deneyin."}}
   GEÇTİ qrservis_call kapalıyken demo başlığı yok
-  GEÇTİ gemini_bot_siparis kapalıyken iz bırakıyor — 1 satır fark, 3 dış deneme — {"success":false,"data":{"mesaj":"Sipari\u015f iletilemedi, l\u00fctfen garsona bildirin."}}
+  GEÇTİ gemini_bot_siparis kapalıyken iz bırakıyor — 1 satır fark, 2 dış deneme — {"success":false,"data":{"mesaj":"Sipari\u015f iletilemedi, l\u00fctfen garsona bildirin."}}
   GEÇTİ gemini_bot_siparis kapalıyken demo başlığı yok
   GEÇTİ rest:order kapalıyken iz bırakıyor — 1 satır fark, 2 dış deneme — {"success":false,"msg":"Sipari\u015f iletilemedi, l\u00fctfen garsona bildirin."}
   GEÇTİ rest:order kapalıyken demo başlığı yok
@@ -502,10 +502,10 @@ Hazır: WordPress 7.2, 8.3.6, Ver 10.11.14-MariaDB-0ubuntu0.24.04.1, http://127.
   GEÇTİ sayılar ilk duruma döndü — {"kategori":0,"urun":0,"masa":0,"onayli":0,"bekleyen":0,"kampanya":0,"galeri":0,"gonderim":0,"odul":0,"sohbet":0,"analiz":0,"isaretsiz":0}
   GEÇTİ uploads ilk duruma döndü
   temizle sonrası satır farkı: 4
-      - wp_options ["171","rma_cache_version","1798376150","auto"]
+      - wp_options ["171","rma_cache_version","1798380824","auto"]
       - wp_options ["172","rma_category_children","a:0:{}","auto"]
-      + wp_options ["171","rma_cache_version","1798376236","auto"]
-      + wp_options ["864","rma_category_children","a:0:{}","auto"]
+      + wp_options ["171","rma_cache_version","1798380909","auto"]
+      + wp_options ["860","rma_category_children","a:0:{}","auto"]
   GEÇTİ sürüm/önbellek seçenekleri dışında fark yok
 
 == 10) Saat 45 gün ileri
