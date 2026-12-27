@@ -114,6 +114,7 @@ class QRMS_DK_Kilit {
 		add_action( 'delete_user_meta', array( __CLASS__, 'oturum_satirlari' ), PHP_INT_MAX, 3 );
 		add_action( 'init', array( __CLASS__, 'kapi' ), -9999 );
 		add_action( 'admin_footer', array( __CLASS__, 'bildirim' ) );
+		QRMS_DK_Arayuz::kur();
 
 		add_filter( 'pre_wp_mail', array( __CLASS__, 'eposta' ), PHP_INT_MAX );
 		add_filter( 'pre_http_request', array( __CLASS__, 'http' ), PHP_INT_MAX, 3 );
@@ -186,6 +187,7 @@ class QRMS_DK_Kilit {
 			}
 
 			$metin = array_fill_keys( array( 'message', 'mesaj', 'msg' ), self::MESAJ );
+			self::isaretle();
 
 			// Modüllerin kimi yanıtın kökünü, kimi `data` altını okur.
 			wp_send_json( array( 'success' => false, 'data' => $metin ) + $metin, 403 );
@@ -202,17 +204,38 @@ class QRMS_DK_Kilit {
 	}
 
 	/**
-	 * Kapıdan dönen kullanıcıya nedenini söyler.
+	 * Tarayıcı betiği kilidin verdiği 403'ü diğer hatalardan bu başlıkla ayırır.
+	 *
+	 * @return void
+	 */
+	private static function isaretle() {
+		if ( ! headers_sent() ) {
+			header( 'X-QRMS-DK: 1' );
+		}
+	}
+
+	/**
+	 * Demo şeridi ve tek bildirim kutusu. Kapıdan dönen istekte kutu açık gelir,
+	 * diğer durumlarda assets/demo.js açar.
 	 *
 	 * admin_notices kullanılmaz: suite kendi ekranlarında yabancı bildirimleri kaldırır.
 	 *
 	 * @return void
 	 */
 	public static function bildirim() {
-		// phpcs:ignore WordPress.Security.NonceVerification
-		if ( self::aktif() && isset( $_GET['demo'] ) ) {
-			echo '<div role="status" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:100000;max-width:90vw;padding:12px 18px;border-radius:8px;background:#1e293b;color:#fff;font-size:14px">' . esc_html( self::MESAJ ) . '</div>';
+		if ( ! self::aktif() ) {
+			return;
 		}
+
+		// phpcs:ignore WordPress.Security.NonceVerification
+		$acik = isset( $_GET['demo'] );
+
+		echo '<div class="qrms-dk-serit">' . esc_html__( 'Demo modu: tüm ekranları gezebilirsiniz, değişiklikler kaydedilmez.', 'qrms-demo-kilidi' ) . '</div>';
+		echo '<div class="qrms-dk-bolge" role="status" aria-live="polite">';
+		echo '<div class="qrms-dk-bildirim"' . ( $acik ? '' : ' hidden' ) . '>';
+		echo '<span class="qrms-dk-metin">' . ( $acik ? esc_html( self::MESAJ ) : '' ) . '</span>';
+		echo '<button type="button" class="qrms-dk-kapat" aria-label="' . esc_attr__( 'Bildirimi kapat', 'qrms-demo-kilidi' ) . '">&times;</button>';
+		echo '</div></div>';
 	}
 
 	/**
@@ -326,6 +349,8 @@ class QRMS_DK_Kilit {
 		if ( ! self::aktif() || in_array( $istek->get_method(), array( 'GET', 'HEAD', 'OPTIONS' ), true ) ) {
 			return $sonuc;
 		}
+		self::isaretle();
+
 		return new WP_Error( 'qrms_dk_salt_okunur', self::MESAJ, array( 'status' => 403 ) );
 	}
 

@@ -56,7 +56,9 @@ foreach ( array( 'Adana Kebap' => 0, 'Mercimek Çorbası' => 1, 'Tükenen Kebap'
 $slayt  = wp_insert_post( array( 'post_type' => 'qmo_slide', 'post_title' => 'Slayt', 'post_status' => 'publish' ) );
 $banner = wp_insert_post( array( 'post_type' => 'qmo_banner_slide', 'post_title' => 'Banner', 'post_status' => 'publish' ) );
 set_post_thumbnail( $banner, $ek );
+set_post_thumbnail( wp_insert_post( array( 'post_type' => 'qmo_banner_slide', 'post_title' => 'Banner 2', 'post_status' => 'publish' ) ), $ek );
 $bolum = wp_insert_post( array( 'post_type' => 'qrmgm_section', 'post_title' => 'Mekân', 'post_status' => 'publish' ) );
+wp_insert_post( array( 'post_type' => 'qrmgm_section', 'post_title' => 'Mutfak', 'post_status' => 'publish', 'menu_order' => 1 ) );
 $resim = wp_insert_post( array( 'post_type' => 'qrmgm_image', 'post_title' => 'Salon', 'post_status' => 'publish', 'post_parent' => $bolum ) );
 update_post_meta( $resim, '_qrmgm_attachment_id', $ek2 );
 
@@ -106,6 +108,9 @@ foreach ( $wpdb->get_col( "SHOW TABLES LIKE '{$p}qmo%'" ) as $tablo ) {
 update_option( 'gemini_api_key', 'SIZINTI-gemini-anahtari', false );
 $smtp = get_option( 'qrms_smtp', array() );
 update_option( 'qrms_smtp', array_merge( (array) $smtp, array( 'host' => 'smtp.example.com', 'kullanici' => 'SIZINTI-smtp-kullanici', 'parola' => 'SIZINTI-smtp-parola' ) ), false );
+
+// Yorumlar tabloya doğrudan yazıldı; panel kurulurken alınan "0 yorum" özeti bayat.
+delete_transient( 'qrm_pro_review_stats' );
 
 file_put_contents( $args[0] . '/tohum.json', wp_json_encode( compact( 'ek', 'urun', 'slayt', 'banner', 'bolum', 'resim', 'yorum', 'form', 'gonderim', 'kampanya', 'kod' ) + array( 'terim' => $t ) ) );
 WP_CLI::log( 'Tohum tamam.' );

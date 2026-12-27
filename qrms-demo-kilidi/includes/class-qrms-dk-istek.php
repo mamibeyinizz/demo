@@ -21,6 +21,12 @@ class QRMS_DK_Istek {
 
 	const TAKSONOMILER = array( 'rma_category', 'rma_allergen', 'rma_ingredient' );
 
+	/** Demo'ya kapalı panel sayfaları. */
+	const KAPALI_SAYFALAR = array( 'qrms-acil-durum', 'qrms-wizard' );
+
+	/** Sistem Ayarları'nın açık sekmeleri; E-posta (SMTP), Taşıma ve yeni sekmeler kapalıdır. */
+	const AYAR_SEKMELERI = array( 'genel', 'giris', 'marka' );
+
 	/** Handler'ları tek tek okunmuş, veri yazmayan AJAX uçları. */
 	const AJAX_OKUMA = array(
 		'qrms_analitik_genel',
@@ -125,7 +131,13 @@ class QRMS_DK_Istek {
 		$sayfa = self::get( 'page' );
 
 		if ( 'admin.php' === $pagenow ) {
-			return 1 === preg_match( self::SAYFA_DESENI, (string) $sayfa );
+			if ( 1 !== preg_match( self::SAYFA_DESENI, (string) $sayfa ) || in_array( $sayfa, self::KAPALI_SAYFALAR, true ) ) {
+				return false;
+			}
+
+			$sekme = 'qrms-settings' === $sayfa ? self::get( 'tab' ) : null;
+
+			return null === $sekme || in_array( $sekme, self::AYAR_SEKMELERI, true );
 		}
 
 		// Diğer çekirdek ekranlarında `page` başka bir eklentinin sayfasını yükletir.
@@ -155,7 +167,8 @@ class QRMS_DK_Istek {
 	 * Sorgu dizesinde iş yaptıran bir parametre bulunmuyor mu?
 	 *
 	 * `action` dışındaki adlar da denetlenir: yorum köprüsü `cf_action`,
-	 * çekirdek listeler `delete_all` ile siler.
+	 * çekirdek listeler `delete_all` ile siler; edit.php toplu düzenlemeyi
+	 * GET ile `action=edit&bulk_edit=…` olarak uygular.
 	 *
 	 * @return bool
 	 */
@@ -172,7 +185,7 @@ class QRMS_DK_Istek {
 				if ( ! in_array( $deger, array( '', '-1', 'edit' ), true ) ) {
 					return false;
 				}
-			} elseif ( 'action' === substr( $ad, -6 ) || 0 === strpos( $ad, 'delete_all' ) ) {
+			} elseif ( 'action' === substr( $ad, -6 ) || 'bulk_edit' === $ad || 0 === strpos( $ad, 'delete_all' ) ) {
 				return false;
 			}
 		}

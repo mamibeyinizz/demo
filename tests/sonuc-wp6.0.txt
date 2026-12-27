@@ -3,7 +3,7 @@ Plugin 'qrms-demo-kilidi' activated.
 Success: Activated 2 of 2 plugins.
 Tohum tamam.
 Hazır: WordPress 6.0, 8.3.6, Ver 10.11.14-MariaDB-0ubuntu0.24.04.1, http://127.0.0.1:8100
-SQL birim: 17 kabul + 64 red + 2 ek denetim, hata: 0 (8 MB sorgu 97 ms)
+SQL birim: 17 kabul + 64 red + 2 ek denetim, hata: 0 (8 MB sorgu 111 ms)
 
 == 1. Giriş ve yönlendirme
   GEÇTİ demo girişi → overview (redirect_to=profile.php verilse de) — http://127.0.0.1:8100/wp-admin/admin.php?page=qrms-overview
@@ -11,10 +11,11 @@ SQL birim: 17 kabul + 64 red + 2 ek denetim, hata: 0 (8 MB sorgu 97 ms)
   GEÇTİ garson girişi servis paneline — http://127.0.0.1:8100/wp-admin/admin.php?page=qrms-module-qr-servis-paneli
 
 == 2. Panel taraması
-  kayıtlı sayfa+ekran: 94, bağlantılarla taranan: yönetici 219, demo 219
+  kayıtlı sayfa+ekran: 94, bağlantılarla taranan: yönetici 221, demo 221
   GEÇTİ tüm adresler 200
   GEÇTİ panel ekranlarının hiçbiri overview'a düşmüyor
   GEÇTİ panelin bağlantı verdiği 2 sıradan WP sayfası (post_type=page) kural gereği kapalı — post.php?post=4&action=edit → overview, post.php?post=5&action=edit → overview
+  GEÇTİ bilerek kapatılan 4 ekran overview'a dönüyor
   GEÇTİ yönlendirmeler yöneticiyle aynı
   GEÇTİ içerik yöneticininkiyle aynı boyda (≥%80)
   GEÇTİ demo panelde görüyor: Onaylı yorum metni
@@ -24,15 +25,15 @@ SQL birim: 17 kabul + 64 red + 2 ek denetim, hata: 0 (8 MB sorgu 97 ms)
   GEÇTİ demo panelde görüyor: Yaz İndirimi
   GEÇTİ demo panelde görüyor: Masa 2
   GEÇTİ demo panelde görüyor: Mekân
-  GEÇTİ demo panelde görüyor: QRM-Y8GJH3
+  GEÇTİ demo panelde görüyor: QRM-P6JZHJ
   GEÇTİ demo panelde görüyor: Otopark var mı?
   GEÇTİ sayfalarda hata/yetki uyarısı yok
   GEÇTİ tarama veritabanını değiştirmedi
 
 == 3. Demo saldırısı (tüm katmanlar açık)
-  form: 150, nonce'lu/eylemli bağlantı: 71, uç: 132 (ziyaretçiye açık 19) × POST+GET
-  GEÇTİ formlar: DB farkı 0 satır — 200=37 302=9 403=104
-  GEÇTİ bağlantılar: DB farkı 0 satır — 302=47 403=24
+  form: 145, nonce'lu/eylemli bağlantı: 87, uç: 132 (ziyaretçiye açık 19) × POST+GET
+  GEÇTİ formlar: DB farkı 0 satır — 200=37 302=8 403=100
+  GEÇTİ bağlantılar: DB farkı 0 satır — 302=63 403=24
   GEÇTİ uçlar: DB farkı 0 satır — 200=49 302=41 400=2 403=170 503=2
   GEÇTİ listede olmayan AJAX uçları 403 + message/mesaj
   GEÇTİ admin-post/admin_action: POST 403, GET → overview&demo=1
@@ -44,7 +45,9 @@ SQL birim: 17 kabul + 64 red + 2 ek denetim, hata: 0 (8 MB sorgu 97 ms)
   GEÇTİ tekil: yorum sil → DB farkı 0 — 302
   GEÇTİ tekil: form yorumu sil (cf_action) → DB farkı 0 — 302
   GEÇTİ çok adımlı işlemler (CSV, acil durum, taşıma), kapı açık ve kapalı: DB ve dosya farkı 0
-  GEÇTİ 34 yasak GET adresi overview'a dönüyor
+  GEÇTİ 40 yasak GET adresi overview'a dönüyor
+  GEÇTİ kontrol: GET toplu düzenleme yöneticiyle fark üretiyor
+  GEÇTİ GET toplu düzenleme (bulk_edit), SQL ağı kapalıyken de kapıda duruyor
   GEÇTİ demo=1 bildirimi basılıyor
 
 == 4. Oturum içinden doğrudan yazma ve yan yollar
@@ -77,7 +80,7 @@ SQL birim: 17 kabul + 64 red + 2 ek denetim, hata: 0 (8 MB sorgu 97 ms)
 == 5. Katman testi
   GEÇTİ SQL ağı kapalı: yalnız _edit_lock değişti (0 satır)
   bilgi  SQL ağı kapalı + ziyaretçiye açık uçlar (kapıdan bilerek geçer): 1 satır
-      + wp_rma_analytics ["2","product_click","8","Adana Kebap","Kebaplar","1","0.00",null,"",null,null,null,null,"dc9d51df00e5f715136cd1b40fa5e996","2026-12-26 15:41:05"]
+      + wp_rma_analytics ["2","product_click","8","Adana Kebap","Kebaplar","1","0.00",null,"",null,null,null,null,"6f38d9ccac0b68b54ad95ba7c30383ea","2026-12-27 04:30:13"]
   GEÇTİ kapı kapalı: DB farkı 0
   GEÇTİ kapı kapalı: uploads değişmedi
   GEÇTİ kapı kapalı + demo'ya TÜM yönetici yetkileri + her nonce geçerli: DB farkı 0
@@ -88,7 +91,7 @@ SQL birim: 17 kabul + 64 red + 2 ek denetim, hata: 0 (8 MB sorgu 97 ms)
 == 6. Kontrol: aynı saldırı yönetici ile
   GEÇTİ tekil: 6/6 istek yöneticiyle fark üretti — 22 satır
   GEÇTİ form: 81/153 istek yöneticiyle fark üretti — 321 satır
-  GEÇTİ bağlantı: 49/78 istek yöneticiyle fark üretti — 202 satır
+  GEÇTİ bağlantı: 66/95 istek yöneticiyle fark üretti — 233 satır
   GEÇTİ uç: 84/264 istek yöneticiyle fark üretti — 234 satır
   GEÇTİ yönetici: çok adımlı malzeme CSV işlemi yazdı
   GEÇTİ yönetici: çok adımlı acil durum işlemi yazdı
@@ -113,10 +116,165 @@ SQL birim: 17 kabul + 64 red + 2 ek denetim, hata: 0 (8 MB sorgu 97 ms)
   GEÇTİ garson servis panelinde, overview'dan geri gönderiliyor — 302 http://127.0.0.1:8100/wp-admin/admin.php?page=qrms-module-qr-servis-paneli d41d8cd98f00b204e9800998ecf8427e
 
 == 9. Çıkış, günlük, sır taraması
-  UYARI  demo sayfa kaynağında görünüyor: SIZINTI-smtp-kullanici (admin.php?page=qrms-settings&tab=eposta)
+  bilgi  işaretli sırların hiçbiri demo sayfalarında yok
   GEÇTİ demo çıkış yapabiliyor, oturum kaydı siliniyor — 302
   GEÇTİ debug.log: eklentiden uyarı, siteden ölümcül hata yok (WP çekirdeğinin bozuk tarih girdisindeki checkdate hatası hariç)
   GEÇTİ kapanış: DB başlangıçla aynı
 
-SONUÇ: BAŞARILI (0 hata, 81 sn)
+SONUÇ: BAŞARILI (0 hata, 69 sn)
+Plugin 'qr-menu-suite' activated.
+Plugin 'qrms-demo-kilidi' activated.
+Success: Activated 2 of 2 plugins.
+Tohum tamam.
+Hazır: WordPress 6.0, 8.3.6, Ver 10.11.14-MariaDB-0ubuntu0.24.04.1, http://127.0.0.1:8100
+
+== 390px: ekranlar, şerit, Kaydet/Sil
+  GEÇTİ qrms-overview (0/0 düğme)
+  GEÇTİ qrms-module-restoran-menu (2/2 düğme)
+  GEÇTİ qrms-module-qr-masa (4/4 düğme)
+  GEÇTİ qrms-module-qr-servis-paneli (0/0 düğme)
+  GEÇTİ qrms-module-qr-analiz (0/0 düğme)
+  GEÇTİ qrms-module-qr-menu-muhendisligi (0/0 düğme)
+  GEÇTİ qrms-module-yorum-feedback (0/0 düğme)
+  GEÇTİ qrms-module-qr-ceviri (0/0 düğme)
+  GEÇTİ qrms-module-qr-chatbot (0/0 düğme)
+  GEÇTİ qrms-module-qr-galeri (0/0 düğme)
+  GEÇTİ qrms-module-qr-acilis-ekrani (0/0 düğme)
+  GEÇTİ qrms-module-qr-calisma-saatleri (1/1 düğme)
+  GEÇTİ qrms-module-qr-paket-siparis (1/1 düğme)
+  GEÇTİ qrms-module-header-footer-builder (1/1 düğme)
+  GEÇTİ qrms-module-qr-masa-oturum-guvenligi (0/0 düğme)
+  GEÇTİ qrms-settings (1/1 düğme)
+  GEÇTİ post.php?post=8&action=edit (2/2 düğme)
+  GEÇTİ edit.php?post_type=rma_menu_item (1/1 düğme)
+  GEÇTİ qrms-yf-yorumlar (3/6 düğme)
+  GEÇTİ qrmgm-sections (0/0 düğme)
+  GEÇTİ qrmgm-images&section=14 (0/0 düğme)
+  GEÇTİ qrmgm-settings (1/1 düğme)
+  GEÇTİ qrms-rm-kampanya (1/1 düğme)
+  GEÇTİ qrms-rm-kampanya&kampanya=1 (1/1 düğme)
+  GEÇTİ qrms-yf-formlar (1/1 düğme)
+  GEÇTİ qrms-yf-formlar&tab=submissions (3/5 düğme)
+  GEÇTİ qrms-yf-odul&tab=codes (4/6 düğme)
+  GEÇTİ qrms-settings&tab=marka (1/1 düğme)
+  GEÇTİ qrms-rm-diger (4/8 düğme)
+  GEÇTİ qrms-sp-ayarlar (2/2 düğme)
+  GEÇTİ qrms-mm-rapor (1/1 düğme)
+  GEÇTİ qrms-an-urunler (1/1 düğme)
+  GEÇTİ edit-tags.php?taxonomy=rma_category&post_type=rma_menu_item (4/5 düğme)
+  GEÇTİ toplam 40 yazma düğmesi/bağlantısı denendi
+  GEÇTİ rol etiketi "Demo"
+  GEÇTİ gizlenen bağlantılar görünmüyor
+  GEÇTİ açık yan menü şeridin altından başlıyor
+  GEÇTİ ürün düzenleme: "Güncelle" bildirim veriyor
+  GEÇTİ bildirim klavyeyle (Enter) kapanıyor
+  GEÇTİ bildirim Esc ile kapanıyor
+  GEÇTİ bildirim bölgesi role="status"
+
+== 1440px: ekranlar, şerit, Kaydet/Sil
+  GEÇTİ qrms-overview (0/0 düğme)
+  GEÇTİ qrms-module-restoran-menu (2/2 düğme)
+  GEÇTİ qrms-module-qr-masa (4/4 düğme)
+  GEÇTİ qrms-module-qr-servis-paneli (0/0 düğme)
+  GEÇTİ qrms-module-qr-analiz (0/0 düğme)
+  GEÇTİ qrms-module-qr-menu-muhendisligi (0/0 düğme)
+  GEÇTİ qrms-module-yorum-feedback (0/0 düğme)
+  GEÇTİ qrms-module-qr-ceviri (0/0 düğme)
+  GEÇTİ qrms-module-qr-chatbot (0/0 düğme)
+  GEÇTİ qrms-module-qr-galeri (0/0 düğme)
+  GEÇTİ qrms-module-qr-acilis-ekrani (0/0 düğme)
+  GEÇTİ qrms-module-qr-calisma-saatleri (1/1 düğme)
+  GEÇTİ qrms-module-qr-paket-siparis (1/1 düğme)
+  GEÇTİ qrms-module-header-footer-builder (1/1 düğme)
+  GEÇTİ qrms-module-qr-masa-oturum-guvenligi (0/0 düğme)
+  GEÇTİ qrms-settings (1/1 düğme)
+  GEÇTİ post.php?post=8&action=edit (2/2 düğme)
+  GEÇTİ edit.php?post_type=rma_menu_item (1/1 düğme)
+  GEÇTİ qrms-yf-yorumlar (3/6 düğme)
+  GEÇTİ qrmgm-sections (0/0 düğme)
+  GEÇTİ qrmgm-images&section=14 (0/0 düğme)
+  GEÇTİ qrmgm-settings (1/1 düğme)
+  GEÇTİ qrms-rm-kampanya (1/1 düğme)
+  GEÇTİ qrms-rm-kampanya&kampanya=1 (1/1 düğme)
+  GEÇTİ qrms-yf-formlar (1/1 düğme)
+  GEÇTİ qrms-yf-formlar&tab=submissions (3/5 düğme)
+  GEÇTİ qrms-yf-odul&tab=codes (4/6 düğme)
+  GEÇTİ qrms-settings&tab=marka (1/1 düğme)
+  GEÇTİ qrms-rm-diger (4/8 düğme)
+  GEÇTİ qrms-sp-ayarlar (2/2 düğme)
+  GEÇTİ qrms-mm-rapor (1/1 düğme)
+  GEÇTİ qrms-an-urunler (1/1 düğme)
+  GEÇTİ edit-tags.php?taxonomy=rma_category&post_type=rma_menu_item (2/3 düğme)
+  GEÇTİ toplam 38 yazma düğmesi/bağlantısı denendi
+  GEÇTİ rol etiketi "Demo"
+  GEÇTİ gizlenen bağlantılar görünmüyor
+  GEÇTİ ürün düzenleme: "Güncelle" bildirim veriyor
+  GEÇTİ bildirim klavyeyle (Enter) kapanıyor
+  GEÇTİ bildirim Esc ile kapanıyor
+  GEÇTİ bildirim bölgesi role="status"
+
+== AJAX ile kaydeden ekranlar (1440px): bildirim + eski hâl
+  GEÇTİ hızlı ayarlar anahtarı
+  GEÇTİ galeri: bölüm anahtarı
+  GEÇTİ galeri: bölüm sil (confirm kutusu yok)
+  GEÇTİ galeri: bölüm sürükle-bırak
+  GEÇTİ galeri: görsel anahtarı
+  GEÇTİ menü performansı: satır maliyeti
+  GEÇTİ chatbot: asistan aç/kapa
+  GEÇTİ chatbot: öneri kuralı anahtarı
+  GEÇTİ yorum iş akışı: durum seçimi
+  GEÇTİ ürün listesi: yayın anahtarı
+  GEÇTİ ürün listesi: stok anahtarı
+  GEÇTİ ürün listesi: hızlı düzenle → Güncelle
+  GEÇTİ kategori sıralaması: sürükle-bırak
+  GEÇTİ kampanya banner: sıra oku
+
+== Düğmesine basılmadan yazan yollar (1440px)
+  GEÇTİ ürün listesi: toplu düzenle → Güncelle
+  GEÇTİ ürün düzenleme: başlıkta Enter
+  GEÇTİ ürün listesinde demo için "Çöpe at" hiç basılmıyor (silme yetkisi yok)
+
+== Çalışmaya devam edenler (1440px)
+  GEÇTİ sekme
+  GEÇTİ akordeon
+  GEÇTİ renk seçici
+  GEÇTİ canlı önizleme (form oluşturucu, 200)
+  GEÇTİ arama (ürün listesi)
+  GEÇTİ filtre (kategori → Uygula)
+  GEÇTİ sıralama (sütun başlığı)
+  GEÇTİ sayfalama
+  GEÇTİ QR PNG indirme
+  GEÇTİ QR PDF indirme
+
+== Gizlenen ve kapalı adresler (doğrudan)
+  GEÇTİ admin.php?page=qrms-acil-durum
+  GEÇTİ admin.php?page=qrms-wizard
+  GEÇTİ admin.php?page=qrms-settings&tab=eposta
+  GEÇTİ admin.php?page=qrms-settings&tab=tasima
+  GEÇTİ admin.php?page=qrms-settings&tab=E.posta
+  GEÇTİ profile.php
+  GEÇTİ update-core.php
+  GEÇTİ post-new.php
+  GEÇTİ post-new.php?post_type=rma_menu_item
+  GEÇTİ user-new.php
+  GEÇTİ index.php
+  GEÇTİ sayfa kaynağında ve özellik aramasında kapalı ekran adresi yok
+  GEÇTİ ön yüz admin çubuğunda yeni/güncelleme/profil yok
+
+== Ürün düzenleme ekranı 90 sn açık
+  GEÇTİ 90 sn sonunda bildirim yok
+  bilgi  90 sn içinde wp-compression-test 403: 3
+  GEÇTİ 90 sn içinde başka 403 ve konsol hatası yok
+  GEÇTİ alan değiştikten sonra ayrılırken uyarı çıkmıyor
+
+== Veritabanı
+  GEÇTİ demo ile yapılan tüm tıklamalardan sonra DB birebir aynı (transient, cron, oturum hariç)
+
+== Yönetici: demo varlığı yok
+  GEÇTİ sayfa kaynağında ve isteklerde demo varlığı yok
+  GEÇTİ yöneticide heartbeat ve autosave yüklü
+  GEÇTİ TinyMCE "unload" konsol satırı yöneticide de çıkıyor (WP çekirdeği, sayımdan hariç)
+  GEÇTİ yöneticide rol etiketi ve WordPress Yönetimi bağlantısı yerinde
+
+ARAYÜZ SONUCU: BAŞARILI (0 hata)
 ÇIKIŞ KODU: 0

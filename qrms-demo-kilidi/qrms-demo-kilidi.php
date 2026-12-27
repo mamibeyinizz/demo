@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       QRMS Demo Kilidi
  * Description:       "QRMS Demo" rolündeki kullanıcı QR Menu Suite panelini gezer, hiçbir şeyi değiştiremez.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            QR Menu Official
@@ -18,6 +18,7 @@ define( 'QRMS_DK_ROL', 'qrms_demo' );
 
 require_once __DIR__ . '/includes/class-qrms-dk-istek.php';
 require_once __DIR__ . '/includes/class-qrms-dk-sql.php';
+require_once __DIR__ . '/includes/class-qrms-dk-arayuz.php';
 require_once __DIR__ . '/includes/class-qrms-dk-kilit.php';
 
 /**

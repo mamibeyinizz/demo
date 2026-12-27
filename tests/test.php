@@ -315,13 +315,17 @@ $ilk = array_values( array_unique( $ilk ) );
 $SY  = tara( $CY, $ilk ); // Önce yönetici: ilk ziyaret kurulumları (kilit, sürüm damgası) taban alınsın.
 yedekle(); $ONCE = dokum(); $DOSYA = dosyalar();
 $SD  = tara( $CD, array_keys( $SY ) );
-$kotu = array(); $dusen = array(); $sayfa_eki = array(); $farkli = array(); $eksik = array();
+$kotu = array(); $dusen = array(); $sayfa_eki = array(); $farkli = array(); $eksik = array(); $kapatilan = array();
 foreach ( $SD as $u => $r ) {
 	$k = str_replace( $ADM, '', $u );
 	if ( 200 !== $r['kod'] ) { $kotu[] = "$k → {$r['kod']}"; continue; }
 	// Panelin bağlantı verdiği sıradan WP sayfaları: istenen kural gereği post.php'de yalnız üç içerik türü açıktır.
 	if ( preg_match( '/^post\.php\?post=(\d+)/', $k, $e ) && 'page' === $DB->query( "SELECT post_type FROM wp_posts WHERE ID=$e[1]" )->fetch_row()[0] ) {
 		$sayfa_eki[] = "$k → " . ( sayfa_mi( $r['url'], 'qrms-overview' ) ? 'overview' : 'AÇILDI' ); continue;
+	}
+	// Faz 2: demo'ya bilerek kapatılan ekranlar.
+	if ( preg_match( '/page=(qrms-acil-durum|qrms-wizard)\b|[?&]tab=(eposta|tasima)\b/', $k ) ) {
+		$kapatilan[] = "$k → " . ( sayfa_mi( $r['url'], 'qrms-overview' ) ? 'overview' : 'AÇILDI' ); continue;
 	}
 	if ( sayfa_mi( $r['url'], 'qrms-overview' ) && ! sayfa_mi( $u, 'qrms-overview' ) ) { $dusen[] = $k . ( isset( $SY[ $u ] ) && sayfa_mi( $SY[ $u ]['url'], 'qrms-overview' ) ? ' (yöneticide de)' : '' ); continue; }
 	if ( ! isset( $SY[ $u ] ) ) { continue; }
@@ -333,6 +337,7 @@ printf( "  kayıtlı sayfa+ekran: %d, bağlantılarla taranan: yönetici %d, dem
 denetle( ! $kotu, 'tüm adresler 200', kisalt( $kotu ) );
 denetle( ! $dusen, 'panel ekranlarının hiçbiri overview\'a düşmüyor', kisalt( $dusen ) );
 denetle( ! preg_grep( '/AÇILDI/', $sayfa_eki ), 'panelin bağlantı verdiği ' . count( $sayfa_eki ) . ' sıradan WP sayfası (post_type=page) kural gereği kapalı', implode( ', ', $sayfa_eki ) );
+denetle( $kapatilan && ! preg_grep( '/AÇILDI/', $kapatilan ), 'bilerek kapatılan ' . count( $kapatilan ) . ' ekran overview\'a dönüyor', implode( ', ', $kapatilan ) );
 denetle( ! $farkli, 'yönlendirmeler yöneticiyle aynı', kisalt( $farkli ) );
 denetle( ! $eksik, 'içerik yöneticininkiyle aynı boyda (≥%80)', kisalt( $eksik ) );
 $TUM = implode( "\n", array_column( $SD, 'govde' ) );
@@ -378,10 +383,26 @@ foreach ( array( 'masa sil', 'ürün çoğalt', 'yorum onayla', 'yorum yayından
 }
 zincirler( $SU, $CD ); zincirler( $SU, $CD, 'kapi' ); $f = fark( $ONCE, dokum() );
 denetle( ! $f && ! array_diff( dosyalar(), $DOSYA ), 'çok adımlı işlemler (CSV, acil durum, taşıma), kapı açık ve kapalı: DB ve dosya farkı 0', kisalt( $f ) );
-$yasak = array( 'index.php', 'profile.php', 'users.php', 'user-new.php', 'plugins.php', 'plugin-install.php', 'options-general.php', 'options.php', 'upload.php', 'media-new.php', 'export.php?download=true', 'import.php', 'post-new.php?post_type=rma_menu_item', 'edit.php', 'edit.php?post_type=page', 'post.php?post=1&action=edit', "post.php?post={$T['bolum']}&action=edit", 'post.php?post[]=' . $T['urun'][0] . '&action=edit', 'edit-tags.php?taxonomy=category', 'term.php?taxonomy=category&tag_ID=1', 'themes.php', 'tools.php', 'update-core.php', 'site-health.php', 'admin.php?page=baska-eklenti', 'admin.php?page=qrms-demo-kilidi/qrms-demo-kilidi.php', 'admin.php?page[]=qrms-overview', 'admin.php?page=qrms-overview&action=rma_duplicate_post', 'admin.php?page=qrms-overview&action[]=x', 'edit.php?post_type=rma_menu_item&page=x', 'edit.php?post_type=rma_menu_item&delete_all=1', 'edit.php?post_type=rma_menu_item&action2=trash', 'network/admin.php?page=qrms-overview', 'user/admin.php?page=qrms-overview' );
+$yasak = array( 'index.php', 'profile.php', 'users.php', 'user-new.php', 'plugins.php', 'plugin-install.php', 'options-general.php', 'options.php', 'upload.php', 'media-new.php', 'export.php?download=true', 'import.php', 'post-new.php?post_type=rma_menu_item', 'edit.php', 'edit.php?post_type=page', 'post.php?post=1&action=edit', "post.php?post={$T['bolum']}&action=edit", 'post.php?post[]=' . $T['urun'][0] . '&action=edit', 'edit-tags.php?taxonomy=category', 'term.php?taxonomy=category&tag_ID=1', 'themes.php', 'tools.php', 'update-core.php', 'site-health.php', 'admin.php?page=baska-eklenti', 'admin.php?page=qrms-demo-kilidi/qrms-demo-kilidi.php', 'admin.php?page[]=qrms-overview', 'admin.php?page=qrms-overview&action=rma_duplicate_post', 'admin.php?page=qrms-overview&action[]=x', 'edit.php?post_type=rma_menu_item&page=x', 'edit.php?post_type=rma_menu_item&delete_all=1', 'edit.php?post_type=rma_menu_item&action2=trash', 'network/admin.php?page=qrms-overview', 'user/admin.php?page=qrms-overview', 'admin.php?page=qrms-acil-durum', 'admin.php?page=qrms-wizard', 'admin.php?page=qrms-settings&tab=eposta', 'admin.php?page=qrms-settings&tab=tasima', 'admin.php?page=qrms-settings&tab=E.posta', 'edit.php?post_type=rma_menu_item&action=edit&bulk_edit=1&post[]=' . $T['urun'][0] . '&_status=draft' );
 $i = array(); foreach ( $yasak as $y ) { $i[ $y ] = array( 'url' => $ADM . $y ); }
 $acilan = array(); foreach ( gonder( $i, $CD ) as $y => $r ) { if ( 302 !== $r['kod'] || false === strpos( $r['konum'], 'page=qrms-overview&demo=1' ) ) { $acilan[] = "$y → {$r['kod']} {$r['konum']}"; } }
 denetle( ! $acilan, count( $yasak ) . ' yasak GET adresi overview\'a dönüyor', kisalt( $acilan ) );
+
+// edit.php toplu düzenlemeyi GET ile uygular: geçerli nonce ile, SQL ağı kapalıyken de kapı durdurmalı.
+$toplu = function ( $cerez, $katman = '' ) use ( $ADM, $T ) {
+	preg_match( '/name="_wpnonce" value="(\w+)"/', tek( array( 'url' => $ADM . 'edit.php?post_type=rma_menu_item' ), $cerez )['govde'], $e );
+	$once = dokum();
+	$i    = array( 'url' => $ADM . "edit.php?post_type=rma_menu_item&action=edit&bulk_edit=1&post%5B%5D={$T['urun'][0]}&_status=draft&post_author=-1&_wpnonce=" . ( $e[1] ?? '' ) );
+	if ( $katman ) { $i['baslik'] = array( "X-DK-Katman: $katman" ); }
+	tek( $i, $cerez );
+	$f = array_filter( fark( $once, dokum() ), function ( $x ) { return false === strpos( $x, '_edit_lock' ); } );
+	if ( $f ) { geri_yukle( $f ); }
+	return $f;
+};
+yedekle();
+denetle( (bool) $toplu( $CY ), 'kontrol: GET toplu düzenleme yöneticiyle fark üretiyor' );
+$f = $toplu( $CD, 'sql' );
+denetle( ! $f, 'GET toplu düzenleme (bulk_edit), SQL ağı kapalıyken de kapıda duruyor', kisalt( $f ) );
 $r = tek( array( 'url' => $ADM . 'admin.php?page=qrms-overview&demo=1' ), $CD );
 denetle( false !== strpos( $r['govde'], 'Demo hesabı yalnızca görüntüleme' ), 'demo=1 bildirimi basılıyor' );
 

@@ -1,0 +1,49 @@
+/* QRMS Demo Kilidi — yalnız demo kullanıcısına yüklenir. */
+:root { --qrms-dk-h: 28px; }
+@media (max-width: 600px) { :root { --qrms-dk-h: 36px; } }
+
+body { padding-top: var(--qrms-dk-h); }
+
+.qrms-dk-serit {
+	position: fixed; top: 0; left: 0; right: 0; z-index: 99980;
+	box-sizing: border-box; height: var(--qrms-dk-h); padding: 0 12px;
+	display: flex; align-items: center; justify-content: center; overflow: hidden;
+	background: #e8c766; color: #0d2b22; font-size: 12px; font-weight: 600; line-height: 15px; text-align: center;
+}
+
+/* Kabuk dışındaki ekranlarda WP yönetim çubuğunun altında durur. */
+body:not(.qrms-premium-shell-active) .qrms-dk-serit { top: 32px; }
+@media screen and (max-width: 782px) { body:not(.qrms-premium-shell-active) .qrms-dk-serit { top: 46px; } }
+
+body.qrms-premium-shell-active .qrms-shell { min-height: calc(100vh - var(--qrms-dk-h)); }
+body.qrms-premium-shell-active .qrms-shell__header { top: var(--qrms-dk-h); }
+body.qrms-premium-shell-active.qrms-premium-shell-hybrid #screen-meta-links { top: calc(var(--qrms-shell-header-h, 64px) + var(--qrms-dk-h)); }
+body.qrms-premium-shell-active.qrms-premium-shell-hybrid #screen-meta { top: calc(var(--qrms-shell-header-h, 64px) + var(--qrms-dk-h) + 36px); }
+@media screen and (max-width: 1023px) {
+	body.qrms-premium-shell-active .qrms-shell__sidebar { top: var(--qrms-dk-h); height: calc(100vh - var(--qrms-dk-h)); height: calc(100dvh - var(--qrms-dk-h)); max-height: none; }
+}
+
+/* Modüllerin yapışkan yan panelleri şerit + kabuk başlığının altında kalsın. */
+body.qrms-premium-shell-active .qrms-shell__content :is(.qrms-mm-filtre, .hfb-layout__side, .qrms-ae-preview-col, .qrms-cs-side, .qmo-cb-preview-col, .rma-color-preview-dock, .qrm-fp-sticky) {
+	top: calc(var(--qrms-shell-header-h, 64px) + var(--qrms-dk-h) + 8px) !important;
+}
+body.qrms-premium-shell-active .rma-admin { --rma-vitrin-sticky-top: calc(var(--qrms-shell-header-h, 64px) + var(--qrms-dk-h) + 8px); }
+
+.qrms-dk-bildirim {
+	position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 1000000;
+	display: flex; align-items: center; gap: 12px; box-sizing: border-box; width: max-content; max-width: calc(100vw - 24px);
+	padding: 10px 10px 10px 18px; border-radius: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+	background: #1e293b; color: #fff; font-size: 14px; line-height: 1.4;
+}
+.qrms-dk-bildirim[hidden] { display: none; }
+.qrms-dk-kapat { flex: 0 0 auto; width: 32px; height: 32px; border: 0; border-radius: 6px; background: transparent; color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
+.qrms-dk-kapat:hover { background: rgba(255, 255, 255, .15); }
+.qrms-dk-kapat:focus-visible { outline: 2px solid #e8c766; outline-offset: 1px; }
+
+/* Demo'ya kapalı ekranların bağlantıları (sunucu da reddeder). */
+.qrms-shell__wp-admin-link,
+a[href*="page=qrms-acil-durum"],
+a[href*="page=qrms-wizard"],
+a[href*="tab=eposta"],
+a[href*="tab=tasima"],
+li:has(> a[href*="page=qrms-acil-durum"]) { display: none !important; }
