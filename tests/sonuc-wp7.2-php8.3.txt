@@ -3,7 +3,7 @@ Plugin 'qrms-demo-kilidi' activated.
 Success: Activated 2 of 2 plugins.
 Tohum tamam.
 Hazır: WordPress 7.2, 8.3.6, Ver 10.11.14-MariaDB-0ubuntu0.24.04.1, http://127.0.0.1:8099
-SQL birim: 17 kabul + 64 red + 2 ek denetim, hata: 0 (8 MB sorgu 71 ms)
+SQL birim: 17 kabul + 64 red + 2 ek denetim, hata: 0 (8 MB sorgu 70 ms)
 
 == 1. Giriş ve yönlendirme
   GEÇTİ demo girişi → overview (redirect_to=profile.php verilse de) — http://127.0.0.1:8099/wp-admin/admin.php?page=qrms-overview
@@ -25,7 +25,7 @@ SQL birim: 17 kabul + 64 red + 2 ek denetim, hata: 0 (8 MB sorgu 71 ms)
   GEÇTİ demo panelde görüyor: Yaz İndirimi
   GEÇTİ demo panelde görüyor: Masa 2
   GEÇTİ demo panelde görüyor: Mekân
-  GEÇTİ demo panelde görüyor: QRM-U8NZF8
+  GEÇTİ demo panelde görüyor: QRM-BHZ4FJ
   GEÇTİ demo panelde görüyor: Otopark var mı?
   GEÇTİ sayfalarda hata/yetki uyarısı yok
   GEÇTİ tarama veritabanını değiştirmedi
@@ -80,7 +80,7 @@ SQL birim: 17 kabul + 64 red + 2 ek denetim, hata: 0 (8 MB sorgu 71 ms)
 == 5. Katman testi
   GEÇTİ SQL ağı kapalı: yalnız _edit_lock değişti (0 satır)
   bilgi  SQL ağı kapalı + ziyaretçiye açık uçlar (kapıdan bilerek geçer): 1 satır
-      + wp_rma_analytics ["2","product_click","9","Adana Kebap","Kebaplar","1","0.00",null,"",null,null,null,null,"c6d9e020b4e679ca1f678b8c1095d186","2026-12-27 08:27:34"]
+      + wp_rma_analytics ["2","product_click","9","Adana Kebap","Kebaplar","1","0.00",null,"",null,null,null,null,"cc7b20d671dcdaf896ed2ea12760f587","2026-12-27 09:00:27"]
   GEÇTİ kapı kapalı: DB farkı 0
   GEÇTİ kapı kapalı: uploads değişmedi
   GEÇTİ kapı kapalı + demo'ya TÜM yönetici yetkileri + her nonce geçerli: DB farkı 0
@@ -92,7 +92,7 @@ SQL birim: 17 kabul + 64 red + 2 ek denetim, hata: 0 (8 MB sorgu 71 ms)
   GEÇTİ tekil: 6/6 istek yöneticiyle fark üretti — 22 satır
   GEÇTİ form: 84/157 istek yöneticiyle fark üretti — 348 satır
   GEÇTİ bağlantı: 66/95 istek yöneticiyle fark üretti — 233 satır
-  GEÇTİ uç: 84/266 istek yöneticiyle fark üretti — 234 satır
+  GEÇTİ uç: 84/266 istek yöneticiyle fark üretti — 244 satır
   GEÇTİ yönetici: çok adımlı malzeme CSV işlemi yazdı
   GEÇTİ yönetici: çok adımlı acil durum işlemi yazdı
   GEÇTİ yönetici: çok adımlı taşıma işlemi yazdı
@@ -122,6 +122,53 @@ SQL birim: 17 kabul + 64 red + 2 ek denetim, hata: 0 (8 MB sorgu 71 ms)
   GEÇTİ kapanış: DB başlangıçla aynı
 
 SONUÇ: BAŞARILI (0 hata, 50 sn)
+143 uç bulundu, 143 uç sınıflandırılmış.
+== zip: /home/user/demo/build/qrms-demo-kilidi-1.2.0.zip
+qrms-demo-kilidi/
+qrms-demo-kilidi/qrms-demo-kilidi.php
+qrms-demo-kilidi/index.php
+qrms-demo-kilidi/assets/
+qrms-demo-kilidi/assets/index.php
+qrms-demo-kilidi/assets/demo.js
+qrms-demo-kilidi/assets/demo.css
+qrms-demo-kilidi/assets/onyuz.js
+qrms-demo-kilidi/README.md
+qrms-demo-kilidi/uninstall.php
+qrms-demo-kilidi/includes/
+qrms-demo-kilidi/includes/class-qrms-dk-ornek.php
+qrms-demo-kilidi/includes/index.php
+qrms-demo-kilidi/includes/class-qrms-dk-istek.php
+qrms-demo-kilidi/includes/class-qrms-dk-onyuz.php
+qrms-demo-kilidi/includes/class-qrms-dk-arayuz.php
+qrms-demo-kilidi/includes/class-qrms-dk-kilit.php
+qrms-demo-kilidi/includes/class-qrms-dk-sql.php
+== temiz WP (ana eklenti yok)
+Unpacking the package...
+Installing the plugin...
+Plugin installed successfully.
+Activating 'qrms-demo-kilidi'...
+Plugin 'qrms-demo-kilidi' activated.
+Success: Installed 1 of 1 plugins.
+  GEÇTİ sabit kapalı oturumsuz / → 200
+  GEÇTİ sabit kapalı /wp-admin/ → 200
+  GEÇTİ sabit kapalı eklentiler → 200
+  GEÇTİ sabit kapalı Demo verisi sayfası → 404
+  GEÇTİ sabit kapalı yönetici uyarısı → 1
+  GEÇTİ sabit açık oturumsuz / → 200
+  GEÇTİ sabit açık /wp-admin/ → 200
+  GEÇTİ sabit açık eklentiler → 200
+  GEÇTİ sabit açık Demo verisi sayfası → 200
+  GEÇTİ sabit açık yönetici uyarısı → 0
+  doldur: Error: QR Menu Suite hazır değil. Tüm modülleri açıp paneli bir kez yönetici olarak gezin. Eksik: wp_qrm_reviews, wp_qrm_custom_form_submissions, wp_qrm_reward_codes, wp_qmo_chatbot_mesajlar, wp_qmo_chatbot_bilinmeyen, wp_qrm_tables, wp_qrm_custom_forms, wp_rma_price_campaigns, wp_rma_analytics
+  devre dışı + kaldır tamam
+== ana eklentili test sitesi: klasörü zip ile değiştir
+  kuruldu
+  / → 200
+  /wp-login.php → 200
+  sürüm: 1.2.0
+== PHP kayıtları
+GEÇTİ eklentiden PHP uyarısı yok, ölümcül hata yok
+  temiz sitedeki diğer satır sayısı: 13
 Plugin 'qr-menu-suite' activated.
 Plugin 'qrms-demo-kilidi' activated.
 Success: Activated 2 of 2 plugins.
@@ -229,6 +276,20 @@ Hazır: WordPress 7.2, 8.3.6, Ver 10.11.14-MariaDB-0ubuntu0.24.04.1, http://127.
   GEÇTİ kategori sıralaması: sürükle-bırak
   GEÇTİ kampanya banner: sıra oku
 
+== Faz 2'de denenmemiş AJAX işlemleri (1440px): bildirim + eski hâl
+  GEÇTİ canlı sohbet: mesaj gönder
+  GEÇTİ canlı sohbet: görüşmeyi kapat
+  GEÇTİ öneri kuralı: ekle
+  GEÇTİ öneri kuralı: sil
+  GEÇTİ yorum: görevli atama
+  GEÇTİ yorum: iç not
+  GEÇTİ reçete kaydet
+  GEÇTİ kasa: kod sorgula (Kullanıldı yolunun ilk adımı)
+  GEÇTİ analitik: kayıtları temizle
+  GEÇTİ galeri: görsel düzenle → Kaydet
+  GEÇTİ galeri: görsel sürükle-bırak
+  GEÇTİ banner satırı: yayında anahtarı
+
 == Düğmesine basılmadan yazan yollar (1440px)
   GEÇTİ ürün listesi: toplu düzenle → Güncelle
   GEÇTİ ürün düzenleme: başlıkta Enter
@@ -282,14 +343,14 @@ Plugin 'qrms-demo-kilidi' activated.
 Success: Activated 2 of 2 plugins.
 Tohum tamam.
 Hazır: WordPress 7.2, 8.3.6, Ver 10.11.14-MariaDB-0ubuntu0.24.04.1, http://127.0.0.1:8099
-18
+19
 
 == 1) Kontrol: sabit KAPALI — her çağrı iz bırakmalı
   GEÇTİ qrm_submit_review kapalıyken iz bırakıyor — 2 satır fark, 0 dış deneme — {"success":true,"status":0,"avg":5,"show_google":false,"google_url":"https:\/\/example.com\/g","show_reward":true,"revie
   GEÇTİ qrm_submit_review kapalıyken demo başlığı yok
   GEÇTİ qrm_submit_custom_form kapalıyken iz bırakıyor — 2 satır fark, 0 dış deneme — {"success":true,"message":"Formunuz bize ula\u015ft\u0131, te\u015fekk\u00fcr ederiz.","show_reward":false,"review_id":0
   GEÇTİ qrm_submit_custom_form kapalıyken demo başlığı yok
-  GEÇTİ qrm_reward_request_code kapalıyken iz bırakıyor — 5 satır fark, 1 dış deneme — {"success":true,"code":"QRM-DXXJXZ","discount_label":"Standart (%10 indirim)","emailed":false}
+  GEÇTİ qrm_reward_request_code kapalıyken iz bırakıyor — 5 satır fark, 1 dış deneme — {"success":true,"code":"QRM-E92MEH","discount_label":"Standart (%10 indirim)","emailed":false}
   GEÇTİ qrm_reward_request_code kapalıyken demo başlığı yok
   GEÇTİ garson_cagir kapalıyken iz bırakıyor — 1 satır fark, 1 dış deneme — {"success":false,"data":{"msg":"\u00c7a\u011fr\u0131 iletilemedi, l\u00fctfen tekrar deneyin."}}
   GEÇTİ garson_cagir kapalıyken demo başlığı yok
@@ -355,6 +416,8 @@ Hazır: WordPress 7.2, 8.3.6, Ver 10.11.14-MariaDB-0ubuntu0.24.04.1, http://127.
   GEÇTİ [demo] rest:order: JS'in beklediği başarı şekli — 200 {"success":true,"msg":"Demo: g\u00f6nderilmedi"}
   GEÇTİ [demo] rest:paket: DB farkı 0, uploads aynı, dış/e-posta 0
   GEÇTİ [demo] rest:paket: JS'in beklediği başarı şekli — 200 {"kod":"demo","mesaj":"Demo: g\u00f6nderilmedi"}
+  GEÇTİ qrm_submit_review dosya ekliyken: DB ve uploads aynı — {"success":true,"message":"Demo: g\u00f6nderilmedi","status":"pending","avg":0,"show_google":false,"google_url":"","show_reward":false,"review_id":0,"
+  GEÇTİ qrm_submit_custom_form dosya ekliyken: DB ve uploads aynı — {"success":true,"message":"Demo: g\u00f6nderilmedi","status":"pending","avg":0,"show_google":false,"google_url":"","show_reward":false,"review_id":0,"
 
 == 4) Rota yazım hileleri ve diğer yollar
   GEÇTİ /QRSERVIS/V1/Order gerçek handler'a ulaşmıyor — 200 {"success":true,"msg":"Demo: g\u00f6nderilmedi"}
@@ -406,10 +469,10 @@ Hazır: WordPress 7.2, 8.3.6, Ver 10.11.14-MariaDB-0ubuntu0.24.04.1, http://127.
   GEÇTİ sayılar ilk duruma döndü — {"kategori":0,"urun":0,"masa":0,"onayli":0,"bekleyen":0,"kampanya":0,"galeri":0,"gonderim":0,"odul":0,"sohbet":0,"analiz":0,"isaretsiz":0}
   GEÇTİ uploads ilk duruma döndü
   temizle sonrası satır farkı: 4
-      - wp_options ["171","rma_cache_version","1798360297","auto"]
+      - wp_options ["171","rma_cache_version","1798362294","auto"]
       - wp_options ["172","rma_category_children","a:0:{}","auto"]
-      + wp_options ["171","rma_cache_version","1798360378","auto"]
-      + wp_options ["862","rma_category_children","a:0:{}","auto"]
+      + wp_options ["171","rma_cache_version","1798362375","auto"]
+      + wp_options ["874","rma_category_children","a:0:{}","auto"]
   GEÇTİ sürüm/önbellek seçenekleri dışında fark yok
 
 == 10) Saat 45 gün ileri

@@ -188,6 +188,24 @@ foreach ( $kimlik as $kim => $cerez ) {
 	}
 }
 
+// Dosya ekli çağrılar: kısa devre dosyayı hiç işlemez.
+$resim = "$KOK/ek.jpg";
+$im    = imagecreatetruecolor( 40, 40 );
+imagejpeg( $im, $resim );
+foreach ( array( 'qrm_submit_review' => 'qrm_review_media[0]', 'qrm_submit_custom_form' => 'qrm_cf_media[0]' ) as $ad => $alan ) {
+	transient_sil();
+	list( $c, $n ) = oturum( 'masa-1' );
+	$v = array();
+	foreach ( $U[ $ad ][1]( $n )['post'] as $cift ) { $v[ $cift[0] ] = $cift[1]; }
+	$v[ $alan ] = new CURLFile( $resim, 'image/jpeg', 'ek.jpg' );
+	$once = dokum(); $dosya = dosyalar(); dis_sifirla();
+	$h = curl_init( "{$ADM}admin-ajax.php" );
+	curl_setopt_array( $h, array( CURLOPT_POST => true, CURLOPT_POSTFIELDS => $v, CURLOPT_RETURNTRANSFER => true, CURLOPT_PROXY => '', CURLOPT_HTTPHEADER => array( "Cookie: $c", 'Expect:' ) ) );
+	$g = curl_exec( $h );
+	curl_close( $h );
+	denetle( ! fark( $once, dokum() ) && $dosya === dosyalar() && ! dis() && false !== strpos( (string) json_decode( $g )->message, 'Demo' ), "$ad dosya ekliyken: DB ve uploads aynı", substr( (string) $g, 0, 150 ) );
+}
+
 bolum( '4) Rota yazım hileleri ve diğer yollar' );
 foreach ( array( '/QRSERVIS/V1/Order', '/qrservis/v1/order/', '/qrservis/v1/order%0A', '/Qrms/v1/Paket-Siparis' ) as $rota ) {
 	list( $c, $n ) = oturum( 'masa-1' );

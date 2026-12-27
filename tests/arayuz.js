@@ -204,9 +204,11 @@ async function seritDenetimi(p) {
 
   bolum('AJAX ile kaydeden ekranlar (1440px): bildirim + eski hâl');
   const p = await oturum(browser, 'demo', 1440, 900);
-  const ajax = async (ad, yol, eylemAdi, durum, islem) => {
+  const ajax = async (ad, yol, eylemAdi, durum, islem, hazirla) => {
     konsol.length = 0;
     await git(p, yol);
+    if (hazirla) { try { await hazirla(); } catch (e) { return denetle(false, ad, 'hazırlık yapılamadı: ' + e.message.split('\n')[0]); } }
+    await kapat(p);
     const ilk = await p.evaluate(durum);
     const kutu = onayKutusu;
     const yanit = p.waitForResponse((r) => r.url().includes('admin-ajax.php') && (r.request().postData() || '').includes(eylemAdi), { timeout: 8000 }).catch(() => null);
@@ -270,6 +272,70 @@ async function seritDenetimi(p) {
   await ajax('kampanya banner: sıra oku', sayfa('qrms-rm-kampanya-banner&banner_adim=kampanyalar'), 'qmo_banner_sira_kaydet',
     "[...document.querySelectorAll('[data-banner-sira] [data-sira-etiket]')].map(e => e.textContent + e.closest('[data-banner-sira] > *').textContent.trim().slice(0, 40))",
     () => p.locator('.rma-banner-sira-btn:not([disabled])').first().click());
+
+  bolum('Faz 2\'de denenmemiş AJAX işlemleri (1440px): bildirim + eski hâl');
+  const degerler = (s) => `[...document.querySelectorAll('${s}')].map(e => e.value)`;
+
+  await git(p, sayfa('qrms-chatbot-canli'));
+  const canliAc = async () => { await p.locator('#qmo-canli-govde .qmo-canli-satir button, #qmo-canli-govde .qmo-canli-satir').first().click(); await p.locator('#qmo-canli-modal').waitFor(); await p.waitForTimeout(700); };
+  const canliDurum = "[document.querySelectorAll('#qmo-canli-yazisma > *').length, document.querySelector('#qmo-canli-gonder').disabled, document.querySelectorAll('.qmo-canli-satir').length, !document.querySelector('#qmo-canli-modal').hidden]";
+  await ajax('canlı sohbet: mesaj gönder', sayfa('qrms-chatbot-canli'), 'qmo_chatbot_canli_mesaj_gonder', canliDurum,
+    async () => { await p.locator('#qmo-canli-mesaj').fill('Geliyoruz'); await p.locator('#qmo-canli-gonder').click(); }, canliAc);
+  await ajax('canlı sohbet: görüşmeyi kapat', sayfa('qrms-chatbot-canli'), 'qmo_chatbot_canli_kapat', canliDurum,
+    () => p.locator('#qmo-canli-kapat-buton').click(), canliAc);
+
+  const kurallar = "[...document.querySelectorAll('#qmo-cb-oneri-kural-listesi tr')].map(e => e.textContent.replace(/\\s+/g, ' ').trim())";
+  await ajax('öneri kuralı: ekle', sayfa('qrms-chatbot-oneri'), 'qmo_chatbot_oneri_kural_ekle', kurallar, async () => {
+    await p.locator('#qmo-cb-oneri-kaynak').selectOption(String(T.urun[1]));
+    await p.locator('#qmo-cb-oneri-hedef').selectOption(String(T.urun[0]));
+    await p.locator('#qmo-cb-oneri-kural-form [type=submit]').click();
+  });
+  await ajax('öneri kuralı: sil', sayfa('qrms-chatbot-oneri'), 'qmo_chatbot_oneri_kural_sil', kurallar,
+    () => p.locator('.qmo-cb-oneri-kural-sil').first().click());
+
+  await ajax('yorum: görevli atama', sayfa('qrms-yf-yorumlar'), 'qrm_review_workflow_save', degerler('.qrm-wf-assignee'),
+    async () => { await p.locator('.qrm-wf-assignee').first().focus(); await p.keyboard.press('ArrowDown'); });
+  await ajax('yorum: iç not', sayfa('qrms-yf-yorumlar'), 'qrm_review_workflow_save', degerler('.qrm-wf-note'),
+    async () => { await p.keyboard.type('gizli not'); },
+    async () => { await p.locator('.qrm-wf-note-toggle').first().click(); });
+
+  const maliyet = "[...document.querySelectorAll('.qrms-mm-maliyet-alan')].map(e => e.value + ':' + e.readOnly)";
+  await ajax('reçete kaydet', sayfa('qrms-mm-maliyet'), 'qrms_mm_recete', maliyet,
+    () => p.locator('.qrms-mm-recete-kaydet:visible').first().click(),
+    async () => {
+      await p.locator('.qrms-mm-recete-ac').first().click();
+      await p.locator('.qrms-mm-recete-ekle:visible').first().click();
+      await p.locator('.qrms-mm-recete-malzeme:visible').last().selectOption({ index: 1 });
+      await p.locator('.qrms-mm-recete-miktar:visible').last().fill('100');
+    });
+
+  // Kasa: "Sorgula" okuma listesinde değil; "Kullanıldı" düğmesi demo için hiç oluşmaz.
+  await ajax('kasa: kod sorgula (Kullanıldı yolunun ilk adımı)', sayfa('qrms-yf-odul&view=kasa'), 'qrm_reward_admin_lookup',
+    "document.querySelectorAll('#qrm-rw-kasa-mark, .qrm-rw-mark-used-btn').length",
+    async () => { await p.locator('#qrm-rw-kasa-input').fill(T.kod); await p.locator('#qrm-rw-kasa-lookup').click(); });
+
+  await ajax('analitik: kayıtları temizle', sayfa('qrms-an-sistem'), 'qrms_analitik_temizle',
+    "[document.querySelector('#qrms-an-confirm').hidden, document.querySelector('#qrms-an-confirm-ok').disabled, document.querySelector('#qrms-an-confirm-ok').textContent.trim()]",
+    async () => { await p.locator('#qrms-an-clear').click(); await p.locator('#qrms-an-confirm-ok').click(); });
+
+  const kartlar = "[...document.querySelectorAll('#qrmgm-images-grid .qrmgm-image-card')].map(e => e.getAttribute('data-id') + e.querySelector('.qrmgm-card-body').textContent.replace(/\\s+/g, ' '))";
+  const galeri = sayfa('qrmgm-images&section=' + T.bolum);
+  await ajax('galeri: görsel düzenle → Kaydet', galeri, 'qrmgm_save_image', kartlar,
+    async () => { await p.locator('#qrmgm-image-modal input[type=text]').first().fill('Değişti'); await p.locator('#qrmgm-i-save').click(); },
+    async () => { await p.locator('.qrmgm-edit-image').first().click(); await p.locator('#qrmgm-image-modal').waitFor(); });
+  await ajax('galeri: görsel sürükle-bırak', galeri, 'qrmgm_reorder_images', kartlar, async () => {
+    const a = await p.locator('.qrmgm-card-drag').nth(0).boundingBox(), b = await p.locator('.qrmgm-image-card').nth(1).boundingBox();
+    await p.mouse.move(a.x + a.width / 2, a.y + a.height / 2);
+    await p.mouse.down();
+    // CSS grid'de jQuery sortable yalnız dikey yönü izler: komşunun sütununda aşağı inip geri çıkılır.
+    const x = a.x + a.width / 2 + (b.x - a.x + 5);
+    for (const y of [a.y + 8, a.y + 200, a.y + 60]) await p.mouse.move(x, y, { steps: 20 });
+    await p.mouse.up();
+  });
+
+  const banner = "[...document.querySelectorAll('[data-satir-aktif]')].map(e => e.checked + e.closest('li').querySelector('[data-satir-aktif-etiket]').textContent.trim()).concat([...document.querySelectorAll('[data-satir-odak]')].map(e => e.value))";
+  await ajax('banner satırı: yayında anahtarı', sayfa('qrms-rm-kampanya-banner&banner_adim=kampanyalar'), 'qmo_banner_satir_kaydet', banner,
+    () => p.locator('[data-satir-aktif]').first().click({ force: true }));
 
   bolum('Düğmesine basılmadan yazan yollar (1440px)');
   const durdu = async (ad, yol, islem) => {

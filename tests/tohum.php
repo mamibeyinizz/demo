@@ -61,6 +61,8 @@ $bolum = wp_insert_post( array( 'post_type' => 'qrmgm_section', 'post_title' => 
 wp_insert_post( array( 'post_type' => 'qrmgm_section', 'post_title' => 'Mutfak', 'post_status' => 'publish', 'menu_order' => 1 ) );
 $resim = wp_insert_post( array( 'post_type' => 'qrmgm_image', 'post_title' => 'Salon', 'post_status' => 'publish', 'post_parent' => $bolum ) );
 update_post_meta( $resim, '_qrmgm_attachment_id', $ek2 );
+// İkinci görsel: görsel sıralaması denenebilsin.
+update_post_meta( wp_insert_post( array( 'post_type' => 'qrmgm_image', 'post_title' => 'Bahçe', 'post_status' => 'publish', 'post_parent' => $bolum, 'menu_order' => 1 ) ), '_qrmgm_attachment_id', $ek );
 
 foreach ( array( 'Masa 1', 'Masa 2' ) as $m ) {
 	$ok( true === QMO_Masalar::ekle( $m ), $m );

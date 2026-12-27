@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Kur + birim test + uçtan uca test + tarayıcı testi + kapat. Çıktı: tests/sonuc-wp<sürüm>.txt. Örnek: WP_SURUM=6.0 PORT=8100 KOK=/tmp/qrms-dk-60 tests/calistir.sh
+# Kur + birim test + uçtan uca test + tarayıcı testi + kapat. Çıktı: tests/sonuc-wp<sürüm>-php<sürüm>.txt. Örnek: WP_SURUM=6.0 PORT=8100 KOK=/tmp/qrms-dk-60 tests/calistir.sh
 set -uo pipefail
 cd "$(dirname "$0")"
 export WP_SURUM="${WP_SURUM:-7.2}" KOK="${KOK:-/tmp/qrms-dk-test}" PORT="${PORT:-8099}"
 {
-	./kur.sh && php sql-birim.php && php test.php
+	./kur.sh && php sql-birim.php && php test.php && php uclar.php && ./zip.sh
 	K=$?
 	# Tarayıcı testi (Node + Playwright). Sunucu testi kaldıysa atlanır.
 	if [ "$K" -eq 0 ]; then
@@ -18,5 +18,5 @@ export WP_SURUM="${WP_SURUM:-7.2}" KOK="${KOK:-/tmp/qrms-dk-test}" PORT="${PORT:
 	echo "ÇIKIŞ KODU: $K"
 	[ -n "${ACIK_KALSIN:-}" ] || ./durdur.sh
 	exit $K
-} 2>&1 | tee "sonuc-wp$WP_SURUM.txt"
+} 2>&1 | tee "sonuc-wp$WP_SURUM-php$(php -r 'echo PHP_MAJOR_VERSION,".",PHP_MINOR_VERSION;').txt"
 exit "${PIPESTATUS[0]}"

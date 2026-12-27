@@ -103,6 +103,43 @@ add_action( 'admin_menu', function () {
 	}
 }, 99999 );
 
+/** uclar.php: ana eklentinin kayıtlı tüm yazılabilir uçları (çağrılan dosyaya göre süzülür). */
+add_action( 'admin_init', function () {
+	if ( 'eklenti' !== qrms_dkt_baslik( 'LISTE' ) ) {
+		return;
+	}
+	global $wp_filter;
+	$bizim = function ( $cb ) {
+		try {
+			$r = is_array( $cb ) ? new ReflectionMethod( $cb[0], $cb[1] ) : ( is_string( $cb ) && strpos( $cb, '::' ) ? new ReflectionMethod( $cb ) : new ReflectionFunction( $cb ) );
+		} catch ( ReflectionException $e ) {
+			return true; // Çözülemeyen geri çağrım listede görünsün.
+		}
+		return false !== strpos( (string) $r->getFileName(), '/plugins/qr-menu-suite/' );
+	};
+	$u = array();
+	foreach ( $wp_filter as $kanca => $h ) {
+		if ( ! preg_match( '/^(wp_ajax_nopriv|wp_ajax|admin_post_nopriv|admin_post|admin_action)_(.+)$/', $kanca, $e ) ) {
+			continue;
+		}
+		foreach ( $h->callbacks as $sira ) {
+			foreach ( $sira as $c ) {
+				if ( $bizim( $c['function'] ) ) {
+					$u[] = str_replace( 'wp_', '', $e[1] ) . ' ' . $e[2];
+				}
+			}
+		}
+	}
+	foreach ( rest_get_server()->get_routes() as $yol => $uclar ) {
+		foreach ( $uclar as $x ) {
+			if ( ! empty( $x['callback'] ) && $bizim( $x['callback'] ) ) {
+				$u[] = 'rest ' . implode( ',', array_keys( $x['methods'] ) ) . ':' . $yol;
+			}
+		}
+	}
+	wp_send_json( array_values( array_unique( $u ) ) );
+}, 99999 );
+
 add_action( 'admin_init', function () {
 	if ( ! qrms_dkt_baslik( 'PROB' ) ) {
 		return;
